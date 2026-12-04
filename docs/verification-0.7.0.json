@@ -1,0 +1,85 @@
+{
+  "version": "0.7.0-dev",
+  "versionCode": 26,
+  "applicationId": "dev.openworkbench.android",
+  "scope": "Full app UI implementation and offline build/regression, not device or live-service acceptance",
+  "build": {
+    "finalJob": "bash-651895dc3f5e4535",
+    "exitCode": 0,
+    "result": "BUILD SUCCESSFUL",
+    "reportedElapsedDuration": "10h 21m 12s",
+    "elapsedIncludesSessionPause": true,
+    "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"],
+    "intermediateJob": "bash-e9b795eb32b84656",
+    "intermediateNote": "Initial full build passed; long-form deep-search and commit details were subsequently refined, so the initial APK hash is not the final deliverable.",
+    "verificationCorrection": "aapt2 outputs minSdkVersion rather than sdkVersion; a metadata assertion was corrected after reading actual badging. APK SDK values are 26/35."
+  },
+  "tests": {
+    "core": {"tests": 274, "failures": 0, "errors": 0, "skipped": 0, "freshRun": false, "note": "Unchanged core sources/results from 0.6.1 reused and 52 core source-file hashes compared"},
+    "appUnit": {"tests": 178, "failures": 0, "errors": 0, "skipped": 0, "freshFinalRun": true},
+    "newAppUnitTests": {"themeModeAndPersistence": 4, "mandatoryFailureWarnings": 2, "runtimeFormPreview": 3},
+    "instrumentation": {"testsCompiled": 18, "newTests": 4, "executed": false, "runner": "dev.openworkbench.android.WorkbenchTestRunner", "plainApplication": true},
+    "workerAndPinnedPythonRerun": false
+  },
+  "apk": {
+    "bytes": 19484357,
+    "sha256": "83696e8c4f73ddaedf2a0cea05abebe4bdde616b50e9674e4a0011f1f11a67c8",
+    "v2SignatureVerified": true,
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "sameSignerAs0_6_1": true,
+    "minSdk": 26,
+    "targetSdk": 35,
+    "aapt2PackageAndVersionVerified": true,
+    "zipIntegrity": true,
+    "dexDefinitionsVerified": ["MainActivity", "AppThemeMode", "CompactFailureCardKt", "RuntimeWorkbenchPanelKt", "WorkbenchFormSheetKt", "RepositoryScreensKt", "SettingsScreensKt", "DeepSearchReviewKt"],
+    "fiveRuntimeAssetsByteEqualToSource": true
+  },
+  "testApk": {
+    "bytes": 1053206,
+    "sha256": "e65ee5fb67f2d5b8f85f8a6612f0708852d8ec777dad15b6dc8a3b884c9c5f9f",
+    "signatureAndZipVerified": true,
+    "dexDefinitionsVerified": ["WorkbenchTestRunner", "FullWorkbenchUiTest", "WorkbenchUiTest", "ModelCatalogUiTest"],
+    "executed": false
+  },
+  "appearance": {
+    "dayPalette": "B warm white/sage",
+    "nightPalette": "C deep indigo",
+    "modes": ["SYSTEM", "LIGHT", "DARK"],
+    "modePersistsInEncryptedPreferences": true,
+    "legacyDefault": "SYSTEM",
+    "changesPhoneSystemTheme": false,
+    "systemBarIconsUseEffectiveAppMode": true,
+    "legacyWallpaperFlagPreservedButNotUsed": true,
+    "bodySp": 13,
+    "auxiliarySp": 11,
+    "fontScalePreserved": true,
+    "fixedSemanticTextContrast": {"dayMinimum": 4.61, "nightMinimum": 5.33, "pairsCheckedEach": 13, "completeAccessibilityCertification": false}
+  },
+  "layoutCoverage": [
+    "Root single-row headers, assistant history/new-dialog actions, compact keyboard-aware navigation",
+    "Discovery separate heading/search/filter/deep-search/channel/loading/list sections",
+    "Repository collections first, grouping/filter and batch work area, complete callbacks retained",
+    "Repository detail fixed five tabs, overview info/readme/management sections, file/branch/commit/Actions styling",
+    "Assistant single-surface multi-line composer, small model chip, warm/dark reply cards",
+    "Ordinary error summaries expand; unknown/in-flight write warnings never folded",
+    "Tasks/approvals/drafts/local-runtime sections and existing runtime confirmation/result interfaces",
+    "Settings wrapping category navigation, Token/device choice, independent saves, theme modes",
+    "Channel connection/model split and fixed save/cancel; model/history fixed search selectors",
+    "Scrollable long forms with fixed title/actions, cached-repository context search, deep-search and commit-detail refinement",
+    "Day/night native window resources and sage launcher accent"
+  ],
+  "preservation": {
+    "coreSourceFilesByteUnchanged": 52,
+    "criticalAppFilesByteUnchanged": ["EncryptedStore.kt", "AgentBridge.kt", "AssistantController.kt", "AssistantStatePolicy.kt", "NativeOperations.kt", "RuntimeExecution.kt", "ModelCatalogController.kt", "ModelClientFactory.kt", "ModelCatalogPolicy.kt", "ModelRequestCredentialGuard.kt"],
+    "AppDataChange": "Only optional themeMode preference added",
+    "credentialStorageModelProtocolsAndApprovalRulesUnchanged": true,
+    "runtimePanelReusesExistingHostConfirmation": true,
+    "repositoryUiEditExplicitlyApprovedAfterChildEscalationDenial": true
+  },
+  "notVerified": ["Device day/night persistence and appearance", "Eighteen instrumentation regressions on device", "Keyboard, rotation, tablet/very small windows and large font", "Keystore migration/storage on device", "Live models/GitHub and real remote writes", "Runtime manual cancellation/background/full isolation", "Worker/Python smoke not rerun"],
+  "installedByAgent": false,
+  "realCredentialsRead": false,
+  "liveModelRequests": false,
+  "realRepositoryWrites": false,
+  "existingReleasesOverwritten": false
+}

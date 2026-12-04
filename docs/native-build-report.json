@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-11-28T00:02:27.192197+00:00",
+  "package": "dev.openworkbench.android",
+  "version": "0.1.0-dev",
+  "minSdk": 26,
+  "targetSdk": 35,
+  "apkBytes": 18681113,
+  "apkSha256": "cb1e56b5e402a10f759d225c6bddb940f2923dffb7a9272c0394426776e2d44d",
+  "signature": "Android debug certificate; APK v2 verified",
+  "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+  "requiredEntryClassesVerified": true,
+  "zipIntegrityVerified": true,
+  "coreTests": 113,
+  "nativeHelperTests": 7,
+  "deviceLaunchVerified": false,
+  "realAccountIntegrationVerified": false,
+  "localRuntimeImplemented": false,
+  "remaining": [
+    "App-managed local execution",
+    "batch organization",
+    "complete raw Actions logs",
+    "more convenient unknown-operation reconciliation",
+    "device UI/background/Keystore validation"
+  ]
+}

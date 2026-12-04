@@ -1,0 +1,87 @@
+{
+  "scope": "JavaScript syntax and jsdom DOM interaction checks; not browser visual, Android, GitHub, model, or runtime validation",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "默认发现页与虚构数据提示",
+      "passed": true
+    },
+    {
+      "name": "关键词、语言、Star、频道与重置",
+      "passed": true
+    },
+    {
+      "name": "深度搜索明确为预置演示且转义输入",
+      "passed": true
+    },
+    {
+      "name": "项目默认概览、README、代码与弹窗焦点",
+      "passed": true
+    },
+    {
+      "name": "Fork 名称检查、异步反馈、保持原页面与重复检查",
+      "passed": true
+    },
+    {
+      "name": "Fork 后交给 Agent 绑定正确目标",
+      "passed": true
+    },
+    {
+      "name": "Star 列表与详情数字一致",
+      "passed": true
+    },
+    {
+      "name": "项目对比最多三个且没有模型调用",
+      "passed": true
+    },
+    {
+      "name": "Agent 输入转义、交付选择必填与主分支保护",
+      "passed": true
+    },
+    {
+      "name": "任务双确认与演示交付：local",
+      "passed": true
+    },
+    {
+      "name": "任务双确认与演示交付：push",
+      "passed": true
+    },
+    {
+      "name": "任务双确认与演示交付：pr",
+      "passed": true
+    },
+    {
+      "name": "未到审阅状态不能提前演示发布",
+      "passed": true
+    },
+    {
+      "name": "取消任务后计时不会继续推进",
+      "passed": true
+    },
+    {
+      "name": "切换页面不会自动跳转到已完成的演示任务",
+      "passed": true
+    },
+    {
+      "name": "仓库分组、备注和置顶只改变演示状态",
+      "passed": true
+    },
+    {
+      "name": "Actions 与上游同步不伪造运行成功",
+      "passed": true
+    },
+    {
+      "name": "模型和账号设置不收集真实凭据",
+      "passed": true
+    },
+    {
+      "name": "分支输入边界与图标按钮可访问名称",
+      "passed": true
+    },
+    {
+      "name": "离线网络边界与外部资源禁用",
+      "passed": true
+    }
+  ]
+}

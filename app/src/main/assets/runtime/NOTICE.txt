@@ -1,0 +1,94 @@
+OpenWorkbench offline runtime notices
+=====================================
+
+The APK contains OpenWorkbench-authored main.html, bootstrap.js, worker.js and
+an immutable download manifest. It does NOT bundle Pyodide engine binaries.
+The authored bootstrap/worker are separate application source; no Pyodide
+package code has been copied into or modified by those files.
+
+Pyodide 0.27.7 (on-demand, unmodified distribution files)
+-------------------------------------------------------
+Copyright (c) Pyodide contributors.
+The Pyodide JavaScript/WASM implementation is licensed under Mozilla Public
+License, version 2.0 (MPL-2.0). A copy of MPL-2.0 is available at:
+https://www.mozilla.org/en-US/MPL/2.0/
+https://github.com/pyodide/pyodide/blob/0.27.7/LICENSE
+
+Corresponding unmodified source, fixed release tag 0.27.7:
+https://github.com/pyodide/pyodide/tree/0.27.7
+https://github.com/pyodide/pyodide/archive/refs/tags/0.27.7.tar.gz
+Release and build instructions:
+https://github.com/pyodide/pyodide/releases/tag/0.27.7
+https://github.com/pyodide/pyodide/tree/0.27.7/docs/development
+
+Pinned published package metadata/archive:
+https://registry.npmjs.org/pyodide/0.27.7
+https://registry.npmjs.org/pyodide/-/pyodide-0.27.7.tgz
+The six manifest files are fetched only from exact versioned HTTPS jsDelivr
+URLs and checked against app-shipped byte counts and SHA-256 hashes.
+
+CPython 3.12.7 / Python standard library (inside Pyodide)
+--------------------------------------------------------
+Copyright (c) 2001-2024 Python Software Foundation. All Rights Reserved.
+Python is distributed under the Python Software Foundation License Version 2
+and the additional historical/component licenses included in its distribution.
+The PSF License Version 2 is reproduced below. Full Python 3.12.7 licensing,
+including historical/component notices and the Zero-Clause BSD license for
+examples/documentation, and corresponding CPython source:
+https://github.com/python/cpython/blob/v3.12.7/LICENSE
+https://github.com/python/cpython/tree/v3.12.7
+https://docs.python.org/3.12/license.html
+
+Other components in the unmodified Pyodide distribution (including Emscripten,
+LLVM and their dependencies) retain their respective upstream notices and
+licenses. This notice does not replace or relicense those components. Their
+version-specific source/build definitions are available in the Pyodide source
+links above. No optional wheel/package downloads are permitted by this app's
+offline runtime resource handler.
+
+PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
+--------------------------------------------
+1. This LICENSE AGREEMENT is between the Python Software Foundation ("PSF"),
+and the Individual or Organization ("Licensee") accessing and otherwise using
+this software ("Python") in source or binary form and its associated
+documentation.
+
+2. Subject to the terms and conditions of this License Agreement, PSF hereby
+grants Licensee a nonexclusive, royalty-free, world-wide license to reproduce,
+analyze, test, perform and/or display publicly, prepare derivative works,
+distribute, and otherwise use Python alone or in any derivative version,
+provided, however, that PSF's License Agreement and PSF's notice of copyright,
+i.e., "Copyright (c) 2001-2024 Python Software Foundation; All Rights Reserved"
+are retained in Python alone or in any derivative version prepared by Licensee.
+
+3. In the event Licensee prepares a derivative work that is based on or
+incorporates Python or any part thereof, and wants to make the derivative work
+available to others as provided herein, then Licensee hereby agrees to include
+in any such work a brief summary of the changes made to Python.
+
+4. PSF is making Python available to Licensee on an "AS IS" basis. PSF MAKES NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE, BUT NOT
+LIMITATION, PSF MAKES NO AND DISCLAIMS ANY REPRESENTATION OR WARRANTY OF
+MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF
+PYTHON WILL NOT INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON FOR ANY
+INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS A RESULT OF MODIFYING,
+DISTRIBUTING, OR OTHERWISE USING PYTHON, OR ANY DERIVATIVE THEREOF, EVEN IF
+ADVISED OF THE POSSIBILITY THEREOF.
+
+6. This License Agreement will automatically terminate upon a material breach
+of its terms and conditions.
+
+7. Nothing in this License Agreement shall be deemed to create any relationship
+of agency, partnership, or joint venture between PSF and Licensee. This License
+Agreement does not grant permission to use PSF trademarks or trade name in a
+trademark sense to endorse or promote products or services of Licensee, or any
+third party.
+
+8. By copying, installing or otherwise using Python, Licensee agrees to be bound
+by the terms and conditions of this License Agreement.
+
+Changes to Pyodide/CPython package source: none. OpenWorkbench executes their
+unmodified wasm32/emscripten distribution in a fresh classic Web Worker, with
+app-authored network denial and virtual-workspace messaging outside the package.

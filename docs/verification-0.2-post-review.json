@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-28T15:45:02.314679+00:00",
+  "version": "0.2.0-dev",
+  "package": "dev.openworkbench.android",
+  "minSdk": 26,
+  "executionMinSdk": 30,
+  "targetSdk": 35,
+  "signature": "v2 verified Android development certificate",
+  "apkBytes": 19666934,
+  "apkSha256": "59af87c5bf88c5d428d651aa3d7f4029c26ec1ef434aea9ae1125e20399c7455",
+  "core": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeHelpers": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerNodeTests": 24,
+  "pinnedPythonPostSealSmoke": true,
+  "zipAndEntryClassesVerified": true,
+  "runtimeAssetsMatchSource": true,
+  "deviceVerified": false,
+  "realAccountsVerified": false,
+  "notice": "Build/JVM/Node and static-review regression verification, NOT Android sandbox certification or full Node/Android build environment"
+}

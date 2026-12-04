@@ -1,0 +1,163 @@
+{
+  "recordedAt": "2026-11-28T12:44:32.556387+00:00",
+  "version": "0.2.0-dev",
+  "package": "dev.openworkbench.android",
+  "core": {
+    "tests": 152,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "dev.openworkbench.core.agent.AgentLoopTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.agent.ChatProtocolTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.agent.OpenAiChatClientTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.discovery.DiscoveryEngineTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.github.GithubClientTest",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.github.GithubDeviceAuthTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.github.GithubJobLogsTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.reconcile.GithubReadOnlyReconcilerTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.runtime.PythonRuntimeManifestTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.runtime.RuntimeIsolationPolicyTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.runtime.RuntimeReadyParserTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.runtime.RuntimePrimitiveParserTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.runtime.RuntimeValidationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.safety.ApprovalsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.safety.RepositoryValidationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.safety.TaskLifecycleTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.core.tools.GithubToolExecutorTest",
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "nativeHelpers": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "dev.openworkbench.android.AppHelpersTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "dev.openworkbench.android.BatchOrganizePolicyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "workerNodeTests": 15,
+  "signatureV2Verified": true,
+  "runtimeBootstrapAndPinsPackaged": true,
+  "pythonDownloadedOnDemand": true,
+  "apkBytes": 18972257,
+  "apkSha256": "945734f9345fb76f7f104cfe5dcfccdf162cf9d1d50dd85fd4b510fdc0c4f359",
+  "deviceVerified": false,
+  "realAccountsVerified": false,
+  "scope": "JVM/Node/build verification, not Android execution or sandbox certification"
+}

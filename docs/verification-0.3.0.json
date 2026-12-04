@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-11-29T18:26:17.483551+00:00",
+  "version": "0.3.0-dev",
+  "versionCode": 11,
+  "package": "dev.openworkbench.android",
+  "minSdk": 26,
+  "executionMinSdk": 30,
+  "targetSdk": 35,
+  "signatureV2Verified": true,
+  "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+  "core": {
+    "tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "app": {
+    "tests": 70,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerNodeTests": 27,
+  "pinnedPythonProductionWorkerSmoke": true,
+  "apkBytes": 19140057,
+  "apkSha256": "73ca47aab7a19c716d552ca3ee87c5ba75fb3db48e9e5aa5071a5c7d3cb1974a",
+  "runtimeAssetsMatchSource": true,
+  "newClassesPresent": true,
+  "priorDeviceObserved": [
+    "startup/discovery",
+    "JavaScript arithmetic",
+    "Python arithmetic/Unicode/virtual-file read-write",
+    "infinite-loop timeout and subsequent success",
+    "active-first task UI"
+  ],
+  "newUiDeviceVerified": false,
+  "realModelCompletionVerified": false,
+  "authenticatedGithubWriteVerified": false,
+  "manualCancelDeviceVerified": false,
+  "backgroundVerified": false,
+  "fullSandboxCertification": false
+}

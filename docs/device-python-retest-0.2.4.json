@@ -1,0 +1,17 @@
+{
+  "scope": "Observed real Android screen execution, not full sandbox certification",
+  "observedDevice": {"api": 33, "webViewPackage": "com.google.android.webview", "webViewVersion": "103.0.5060.129"},
+  "releaseUnderTest": "0.2.4-dev MessageChannel fix; installed version number not independently exposed by apps tool",
+  "resultIdSuffix": "a968e66013a0",
+  "pythonStatus": "SUCCESS",
+  "stdout": "Python 真机复测 42\n你好，虚拟文件\n",
+  "virtualFileChanges": [{"operation": "WRITE", "path": "result.txt"}],
+  "githubWriteObserved": false,
+  "osExitCode": null,
+  "taskPageStatusObserved": "completed",
+  "priorFailure": "MessageChannel is not a constructor",
+  "priorFailureReproducedOnRetest": false,
+  "approval": "User completed native run confirmation through phone handoff",
+  "stillUnverified": ["Background interruption", "Infinite-loop timeout/cancel", "Full network/storage confinement on device", "Authenticated GitHub writes", "Configured model completions"],
+  "warning": "SUCCESS indicates interpreter return only; this simple script is not a repository test suite. App inventory alone never proves installed version."
+}

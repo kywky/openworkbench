@@ -1,0 +1,49 @@
+{
+  "version": "0.6.0-dev",
+  "versionCode": 24,
+  "applicationId": "dev.openworkbench.android",
+  "scope": "Local implementation/build and offline mock/pure-policy regression; not live provider or device acceptance",
+  "build": {"job": "bash-b522fd214e63488b", "exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "5m 53s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
+  "tests": {
+    "core": {"tests": 262, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},
+    "appUnit": {"tests": 160, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},
+    "responsesNewMockTests": 24,
+    "coreDiagnosticsNewTests": 6,
+    "appNewTests": {"failurePresentation": 7, "globalTypography": 2, "protocolSelection": 4},
+    "instrumentation": {"testsCompiled": 12, "newTests": 2, "executed": false, "plainApplicationRunner": "dev.openworkbench.android.WorkbenchTestRunner"},
+    "workerAndPythonRerun": false
+  },
+  "apk": {
+    "bytes": 19385821,
+    "sha256": "de8133a8eacf15098831fda81f6ba889453c9d41df9ce59429aabdd6f795d3ab",
+    "v2SignatureVerified": true,
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "sameSignerAs0_5_1": true,
+    "aapt2PackageAndVersionChecked": true,
+    "zipIntegrity": true,
+    "dexDefinitionsVerified": ["MainActivity", "ModelApiProtocol", "ModelClientFactory", "AssistantFailurePresentation", "OpenAiResponsesClient", "ChatFailureDetails"],
+    "fiveRuntimeAssetsByteEqualToSource": true
+  },
+  "testApk": {"bytes": 1038141, "sha256": "dc1ba8dfed8b1709c9366a833496a635fb0af640499b0b3cd551c16a2a96af9d", "signatureAndZipVerified": true, "definedTestClassesVerified": ["WorkbenchTestRunner", "AssistantInteractionTest", "WorkbenchUiTest"], "executed": false},
+  "protocols": {
+    "chatCompletions": {"endpoint": "/chat/completions", "json": true, "sse": true, "functions": true},
+    "responses": {"endpoint": "/responses", "json": true, "sse": true, "functionCallOutput": true, "exactCallId": true, "storeFalse": true, "requiresCompletedFinal": true, "effortMapping": "reasoning.effort", "thinkingSwitch": false, "previousResponseId": false, "opaqueReasoningReplay": false, "backgroundAndHostedTools": false, "multimodal": false},
+    "legacyChannelsDefault": "CHAT_COMPLETIONS",
+    "crossProtocolAutomaticFallback": false,
+    "responsesStreamFallback": "One same-protocol JSON request only after explicit HTTP400 unsupported stream parameter; no replay of started response/network/auth/rate/server failures",
+    "reasoningToolContinuationLimit": "Some provider reasoning models require opaque reasoning items; such continuations are not guaranteed compatible"
+  },
+  "failureDisplay": {"safeKindAndHttpStatusPreserved": true, "typedTimeoutDnsTlsConnection": true, "taskDetailPersisted": true, "matchingConversationInlineCard": true, "doesNotBecomeModelHistory": true, "unknownWritesNotDowngraded": true, "providerBodyAndUnderlyingCauseNotShown": true},
+  "userNoReplyInvestigation": {
+    "confirmedOldClientDefect": "AgentLoop discarded typed client error details and the assistant did not render task failure reason; fixed",
+    "actualProviderFailureCauseConfirmed": false,
+    "phoneReadAttempt": "screen tool denied because accessibility is disabled; no screen contents received",
+    "credentialsOrVaultRead": false,
+    "needs": ["Installed version", "Selected model ID/channel", "Selected protocol and non-secret endpoint path", "Failure-card or task-detail text"]
+  },
+  "notVerified": ["Live Responses/Chat Completions provider", "User's newly configured model request", "Twelve instrumentation tests on device", "Actual global font/layout/keyboard behavior", "Keystore migration/device storage", "Manual runtime cancel/background/full isolation", "Worker and pinned Python smoke were not rerun"],
+  "installed": false,
+  "realCredentialsRead": false,
+  "liveModelRequests": false,
+  "realRepositoryWrites": false
+}

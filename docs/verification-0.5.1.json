@@ -1,0 +1,42 @@
+{
+  "version": "0.5.1-dev",
+  "versionCode": 23,
+  "applicationId": "dev.openworkbench.android",
+  "scope": "Assistant-only layout update; local unit regression and APK build, not device acceptance",
+  "build": {"job": "bash-1deaa8a9abc34083", "exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "4m 5s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
+  "tests": {
+    "core": {"tests": 232, "failures": 0, "errors": 0, "skipped": 0, "freshRun": false, "note": "Unchanged core source/results from the preceding 0.5.0 verification reused"},
+    "appUnit": {"tests": 147, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},
+    "newComposerPolicyTests": 3,
+    "instrumentation": {"testsCompiled": 10, "newTests": 2, "executed": false, "runner": "dev.openworkbench.android.WorkbenchTestRunner", "usesPlainApplication": true},
+    "workerAndPinnedPythonRerun": false
+  },
+  "apk": {
+    "bytes": 19353049,
+    "sha256": "aed35e5451cb533de2c834696c3bb44fd0a444dfc4a1fb1036cf99f3bc4676da",
+    "v2SignatureVerified": true,
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "matches0_5_0Signer": true,
+    "versionAndPackageCheckedWithAapt2": true,
+    "zipIntegrity": true,
+    "dexClassDefinitionsVerified": ["MainActivity", "AssistantComposerPolicy", "AssistantPromptSheetKt", "AgentScreensKt"],
+    "fiveRuntimeAssetsByteEqualToSource": true
+  },
+  "testApk": {"bytes": 1034404, "sha256": "bc1f133fdce9aecd87cc58ac8e1bde86503fdd466c9f84a17f7b13a4333fb097", "signatureAndZipVerified": true, "definedTestClassesVerified": ["AssistantInteractionTest", "WorkbenchUiTest", "WorkbenchTestRunner"], "executed": false},
+  "layout": {
+    "assistantBodyAndInputSp": 13,
+    "bodyLineHeightSp": 22,
+    "typographyScope": "Assistant and its sheets only; Android font scale preserved",
+    "composer": {"fullWidth": true, "minLines": 3, "maxLines": 8, "heightLimit": "45% of available assistant height, clamped to 96..240dp", "excessText": "internal scrolling"},
+    "suggestionsDefaultVisible": false,
+    "suggestionEntry": "灵感",
+    "suggestionSelection": "Append to current draft, preserve existing text, never automatically send",
+    "toolbar": "Inspiration, optional repository context, tasks, send/stop below the input",
+    "modelControl": "Above the input"
+  },
+  "unchanged": ["Credential storage/schema", "Channel ownership", "Agent history filtering", "Exact tool approvals", "Stop and send policy", "Other screens' typography"],
+  "notVerified": ["Actual device layout/keyboard/rotation", "Input growth and scrolling on device", "System large-font and extremely small-window behavior", "Ten compiled instrumentation tests on device", "Live model/GitHub integration"],
+  "installed": false,
+  "realCredentialsRead": false,
+  "realServiceRequests": false
+}

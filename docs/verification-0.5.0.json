@@ -1,0 +1,77 @@
+{
+  "version": "0.5.0-dev",
+  "versionCode": 22,
+  "applicationId": "dev.openworkbench.android",
+  "scope": "Local build and offline mock/pure-policy regression; not device or live-service acceptance",
+  "verifiedDateLocal": "2026-12-03",
+  "timeZone": "Asia/Shanghai",
+  "build": {
+    "finalJob": "bash-5cfe85f0500d4244",
+    "exitCode": 0,
+    "result": "BUILD SUCCESSFUL",
+    "duration": "1m 8s",
+    "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"],
+    "coreFreshRunJob": "bash-a5618a8bafb84545",
+    "coreFreshRunNote": "Initial --rerun-tasks invocation completed core tests; overall exit 1 due to two app compilation errors. Core source remained unchanged. Final invocation reused these passing core results.",
+    "appTestsFreshFinalRun": true,
+    "earlierFailures": [
+      "Initial app compile: nullable DraftBundle access and recursive saveModelChannel inference; fixed with safe call and explicit Unit.",
+      "Intermediate app tests: fake TaskRecord used wall-clock creation time, and first-user-title fixture already contained a user message; fixed fixtures without deleting assertions.",
+      "Instrumentation compile: invalid assertDoesNotExist import; removed import, retained member-method assertions."
+    ]
+  },
+  "tests": {
+    "core": {"tests": 232, "failures": 0, "errors": 0, "skipped": 0, "suites": 23},
+    "appUnit": {"tests": 144, "failures": 0, "errors": 0, "skipped": 0, "suites": 23},
+    "offlineWorker": {"tests": 27, "failures": 0, "skipped": 0, "exitCode": 0, "command": "node --test app/src/test/js/runtime/worker.test.cjs"},
+    "newParentRegressionTests": {"ConversationRunGateTest": 5, "AssistantRunLifecycleTest": 8, "StreamingCredentialPreviewTest": 8},
+    "instrumentation": {"testsCompiled": 8, "executed": false, "runner": "dev.openworkbench.android.WorkbenchTestRunner", "plainApplication": true},
+    "lifecycleCoverageBoundary": "Production pure reducers/owner with fake records and controlled coroutine suspension, not Android controller/vault fault injection",
+    "pinnedPythonSmokeRerun": false
+  },
+  "apk": {
+    "bytes": 19353049,
+    "sha256": "d44f303eebd8408fa9bbd5b6271141b485f85361ae9a63598bdda6db277c2665",
+    "v2SignatureVerified": true,
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "sameCertificateAs0_4_0": true,
+    "packageAndVersionCheckedWithAapt2": true,
+    "zipIntegrity": true,
+    "dexClassDefinitionsVerified": ["MainActivity", "AgentBridge", "AssistantRunLifecycle", "ContinuationJobOwner", "ConversationRunGate", "StreamingCredentialPreview", "AssistantStatePolicy", "ModelChannel", "ConversationRecord"],
+    "runtimeAssetsEqualToSource": ["runtime/manifest.json", "runtime/NOTICE.txt", "runtime/main.html", "runtime/bootstrap.js", "runtime/worker.js"]
+  },
+  "instrumentationApk": {
+    "bytes": 1032546,
+    "sha256": "f3220f23fe911990bd8a4a0f55b573226c32df4b1dd3e05fa95b7bde65114791",
+    "signatureVerified": true,
+    "zipIntegrity": true,
+    "dexDefinitionsVerified": ["AssistantInteractionTest", "WorkbenchUiTest", "WorkbenchTestRunner"],
+    "executed": false
+  },
+  "implementation": [
+    "Multi-channel model selection, per-channel keys, configured reasoning capabilities and default/current selections separated",
+    "Schema 1 to 2 migration preserving canonical message IDs/content/order and independent records; legacy history not automatically replayed; old private grants cleared",
+    "Conversation-scoped history, context, composer drafts and scrolling; stale generation/connection/account rejected",
+    "Continuation job ownership protects approval handoff from late initial finally",
+    "Session consent IDs remain owned after executable entry removal; cancellation during durable approval handoff closes only still-pending records",
+    "Native/chat/resume/deny failures and cancellation use non-cancellable cleanup with unknown remote evidence preserved",
+    "Restart/configuration invalidation ends orphan awaiting_approval; no automatic replay",
+    "Streaming preview redacts configured raw secrets and withholds unfinished trailing secret prefixes; per-request safe-preview throttle allows redaction rewrites"
+  ],
+  "notVerified": [
+    "Installation and actual schema/Keystore migration on device",
+    "Eight Compose instrumentation regressions on device, keyboard/layout/scrolling",
+    "Live provider completion, SSE/reasoning support and two-turn conversation",
+    "Live GitHub authentication, private authorization and approved disposable-repository write",
+    "Manual runtime cancellation, background behavior and complete runtime isolation",
+    "Generic secrets or arbitrary encoding detection; exact configured-secret policy is limited",
+    "Pinned Python/WASM smoke for this release was not rerun"
+  ],
+  "safety": {
+    "installedOnPhone": false,
+    "realCredentialsRead": false,
+    "liveModelRequests": false,
+    "realRepositoryWrites": false,
+    "existingReleasesOverwritten": false
+  }
+}

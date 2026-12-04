@@ -1,0 +1,53 @@
+{
+  "version": "0.7.1-dev",
+  "versionCode": 27,
+  "build": {
+    "job": "bash-84d104d36e5a483b",
+    "result": "BUILD SUCCESSFUL",
+    "exitCode": 0,
+    "duration": "3m 49s"
+  },
+  "junit": {
+    "core": {
+      "tests": 274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "coreResultsReused": true,
+  "appFinalTestsRerun": true,
+  "instrumentation": {
+    "testsCompiled": 20,
+    "newTests": 2,
+    "executed": false
+  },
+  "apk": {
+    "bytes": 19484357,
+    "sha256": "21414c5cd9e6e3dd59cf0a503e1d1e02fd33fc996c45c41f6ddf8de60d4a9af4",
+    "v2Verified": true,
+    "sameSignerAs0_7_0": true,
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "zipIntegrity": true
+  },
+  "testApk": {
+    "sha256": "4b4406b734c2af9d3bcc863259fb8818e22235766d070a544750114281631fa1",
+    "signatureAndZipVerified": true
+  },
+  "scope": "Only SettingsScreens production layout changed; core and all other existing App source/resources compared byte-for-byte",
+  "changes": [
+    "Sidebar is the only settings category switcher",
+    "Saved/connected GitHub config defaults collapsed and requires explicit edit",
+    "Active Device Flow remains visible and stoppable",
+    "Closing edit clears only unsaved temporary Token, not stored credentials"
+  ],
+  "installed": false,
+  "realCredentialsRead": false,
+  "instrumentationExecuted": false
+}

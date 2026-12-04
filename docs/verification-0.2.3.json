@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-11-29T06:09:39.111334+00:00",
+  "version": "0.2.3-dev",
+  "package": "dev.openworkbench.android",
+  "signatureV2Verified": true,
+  "core": {
+    "tests": 203,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "app": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerPreviouslyVerifiedUnchanged": 24,
+  "apkBytes": 19041093,
+  "apkSha256": "ed31a9c199a64dfca121bec7baf5a0c6a3b4448e176af92b1eec79740bbfbde8",
+  "deviceVerified": false,
+  "realAccountIntegrationVerified": false,
+  "note": "Final branch recheck lowers race risk; REST GET/POST remains non-atomic, no force/replay guarantee."
+}

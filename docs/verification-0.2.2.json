@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-11-29T05:12:12.771690+00:00",
+  "version": "0.2.2-dev",
+  "package": "dev.openworkbench.android",
+  "signatureV2Verified": true,
+  "corePreviouslyVerifiedUnchanged": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeAppTests": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerPreviouslyVerifiedUnchanged": 24,
+  "apkBytes": 19041093,
+  "apkSha256": "9b9ba08771a8f8a6ded40eda5fa82ae89aa78056fdf07bf150e7966fc9622373",
+  "deviceVerified": false,
+  "realAccountsVerified": false,
+  "scope": "Safe local cleanup exact-plan/native integration/build verification; not Android live sandbox or real account verification"
+}

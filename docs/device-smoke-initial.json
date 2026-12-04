@@ -1,0 +1,14 @@
+{
+  "scope": "Observed Android screen smoke, not complete sandbox certification",
+  "device": {"api": 33, "webViewPackage": "com.google.android.webview", "webViewVersion": "103.0.5060.129"},
+  "appLabel": "开源工作台·开发版",
+  "startupObserved": true,
+  "discoveryObserved": {"loadedProjects": 79, "timeShown": "11-29 16:00"},
+  "assistantObserved": {"freeChatPage": true, "repositoryOptional": true, "modelConfigured": false},
+  "javascript": {"actualObservedStatus": "SUCCESS", "stdout": "2", "script": "console.log(1 + 1)", "changedFileCount": 0, "osExitCode": null},
+  "python": {"pinnedVersion": "0.27.7", "installTaskObserved": "completed", "resourceVerifiedShown": true, "capabilityShown": true, "actualObservedStatus": "CODE_ERROR", "error": "TypeError: MessageChannel is not a constructor", "failurePath": "asyncio.ensure_future -> pyodide.webloop.call_later -> scheduleCallback", "fixedYet": false},
+  "remoteAccountVerified": false,
+  "modelCompletionVerified": false,
+  "backgroundCancelVerified": false,
+  "notes": ["Python capability display is not execution success", "No configured credentials were read or entered", "Native confirmation pages were handed to user as required by phone tool privacy boundary"]
+}

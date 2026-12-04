@@ -1,0 +1,11 @@
+{
+  "scope": "Real device cancellation attempt, NOT cancellation success",
+  "script": "new Promise(() => {})",
+  "observedOutcome": "timed_out before cancellation could be requested",
+  "cancelVerified": false,
+  "uiFindings": ["New tasks appeared after old records, delaying access", "timed_out entries incorrectly showed request-cancel button"],
+  "sourceFix": "TaskPresentationPolicy active-first/newest-first ordering and explicit active-state cancel whitelist; UI connected in both task lists",
+  "sourceFixDeviceVerified": true,
+  "retest": {"runningTaskObservedAtTop": true, "onlyRunningTaskHadCancelButton": true, "stopConfirmationOpened": true, "finalObservedStatus": "timed_out", "manualCancelVerified": false, "note": "Final status was not CANCELLED; confirmation/timeout race not independently timed."},
+  "remaining": ["Cancel an actually running task before deadline", "Verify actual cancellation evidence and subsequent recovery"]
+}

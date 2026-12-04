@@ -1,0 +1,16 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.jks
+*.keystore
+*.log
+.DS_Store
+.ui-backups/
+.assistant-backups/
+.kotlin/
+.env
+.env.*
+*.enc
+*.p12
+*.pfx

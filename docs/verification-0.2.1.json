@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-11-28T17:57:15.892810+00:00",
+  "version": "0.2.1-dev",
+  "package": "dev.openworkbench.android",
+  "signatureV2Verified": true,
+  "core": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeHelpers": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerTestsPreviouslyVerified": 24,
+  "actualPinnedPythonWorkerSmokePreviouslyVerified": true,
+  "newAgentRawLogToolCompiled": true,
+  "apkBytes": 19008325,
+  "apkSha256": "e5d0d0e50cb9645dd5aa8913c57dcc0d04fd9bebcb2f4f0aaa3b3565514ddd92",
+  "deviceVerified": false,
+  "realAccountsVerified": false
+}

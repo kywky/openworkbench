@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-11-29T14:51:59.896975+00:00",
+  "version": "0.2.4-dev",
+  "package": "dev.openworkbench.android",
+  "deviceIssueFixed": "Android WebView Python scheduler MessageChannel was denied; local branded MessageChannel now preserved",
+  "core": {
+    "tests": 203,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "app": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "workerNodeTests": 27,
+  "pinnedPythonSmoke": true,
+  "apkBytes": 19041753,
+  "apkSha256": "449cd1e9d46f50f8d9fb2b7c3e10eccf4777382a22d4e5cfaa3cbc33544ddd98",
+  "deviceVerified": false,
+  "devicePreviousPythonFailure": "MessageChannel is not a constructor",
+  "realAccountsVerified": false
+}
