@@ -203,21 +203,24 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("开源灵感，从这里开始", style = MaterialTheme.typography.titleMedium)
-                    Text("寻找好用的工具，也发现值得开发的项目", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("发现好项目", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Text("少一点信息噪音，多一点值得开始的事。", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             item {
-                RepositorySection {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.weight(1f), singleLine = true,
                             placeholder = { Text("关键词、语言或 Topic") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
                             shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
                             colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                focusedBorderColor = MaterialTheme.colorScheme.primary),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(onSearch = { if (!state.load.loading) callbacks.onSearch() }))
                         FilledIconButton(onClick = callbacks.onSearch, enabled = !state.load.loading, modifier = Modifier.size(48.dp), shape = UiDesign.shape) {
@@ -289,7 +292,23 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+            item {
+                Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("我的仓库", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                    Text("你正在构建的东西，都在这里。", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            item {
+                OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.fillMaxWidth(), singleLine = true,
+                    placeholder = { Text("搜索仓库、描述或备注…") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
+                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+                    colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary))
+            }
             item {
                 ChipRow { RepositoryCollection.entries.forEach { collection ->
                     FilterChip(state.collection == collection, { callbacks.onCollectionChange(collection) },
@@ -297,7 +316,7 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
                 } }
             }
             item {
-                RepositorySection {
+                Column {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("${state.items.size} 个已加载 · 当前 ${visible.size} 个", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -328,13 +347,6 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
                     }
                 }
                 }
-            }
-            item {
-                OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.fillMaxWidth(), singleLine = true,
-                    placeholder = { Text("在已加载仓库、描述和备注中查找") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
-                    shape = UiDesign.shape,
-                    colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest, unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
             }
             if (state.selectionMode) item {
                 RepositorySection {
@@ -393,14 +405,16 @@ fun RepositoryDetailScreen(state: RepositoryDetailUiState, callbacks: Repository
         edgePadding = 12.dp, divider = {}, containerColor = MaterialTheme.colorScheme.background) {
         RepositoryDetailTab.entries.forEach { tab -> Tab(state.selectedTab == tab, { callbacks.onTabChange(tab) }, text = { Text(tab.label, maxLines = 1) }) }
     }
-    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
         item {
             repo?.let {
                 Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
                     Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(if (it.fork) Icons.Outlined.CallSplit else Icons.Outlined.FolderOpen, null, tint = MaterialTheme.colorScheme.primary)
                         Column(Modifier.weight(1f)) {
-                            Text(it.fullName, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(it.name, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(it.fullName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text("当前 ${state.selectedBranch ?: it.defaultBranch} · 默认 ${it.defaultBranch}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (it.isPrivate) Icon(Icons.Outlined.Lock, "私有仓库", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -552,63 +566,66 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
         card.decoration.pinned.takeIf { it }?.let { "已置顶" },
         card.decoration.note.takeIf { it.isNotBlank() }?.let { it },
     ).joinToString(" · ")
-    Card(Modifier.fillMaxWidth(), shape = UiDesign.shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+        border = if (showDismiss) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = if (showDismiss) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth()) {
-            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = if (showDismiss) 4.dp else 16.dp, top = 16.dp),
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f).clickable { callbacks.onOpen(repo) }
                     .semantics { contentDescription = "打开仓库 ${repo.fullName}" }.padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                        Icon(if (repo.fork) Icons.Outlined.CallSplit else Icons.Outlined.FolderOpen, null,
+                            Modifier.padding(10.dp).size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                    }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(repo.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(repo.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(repo.owner.login, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    if (repo.isPrivate) Icon(Icons.Outlined.Lock, "私有仓库", Modifier.size(17.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (repo.archived) Icon(Icons.Outlined.Archive, "已归档", Modifier.size(17.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (repo.isPrivate) Icon(Icons.Outlined.Lock, "私有仓库", Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (repo.archived) Icon(Icons.Outlined.Archive, "已归档", Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if (showDismiss) IconButton({ callbacks.onDismiss(repo) }, enabled = !card.busy) {
-                    Icon(Icons.Outlined.Close, "不再推荐 ${repo.fullName}", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (card.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Box {
+                    IconButton({ showActions = true }, enabled = !card.busy) {
+                        Icon(Icons.Outlined.MoreHoriz, "项目操作 ${repo.fullName}", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    DropdownMenu(showActions, { showActions = false }) {
+                        DropdownMenuItem(text = { Text("查看项目") }, onClick = { showActions = false; callbacks.onOpen(repo) })
+                        DropdownMenuItem(text = { Text(when(card.starred) { true -> "取消 Star"; false -> "Star"; null -> "Star（状态未确认）" }) },
+                            enabled = !card.busy, onClick = { showActions = false; callbacks.onStar(repo) })
+                        DropdownMenuItem(text = { Text("Fork") }, enabled = !card.busy, onClick = { showActions = false; callbacks.onFork(repo) })
+                        DropdownMenuItem(text = { Text("交给助手") }, enabled = !card.busy, onClick = { showActions = false; callbacks.onAgent(repo) })
+                        if (showDismiss) DropdownMenuItem(text = { Text("不再推荐") }, enabled = !card.busy,
+                            onClick = { showActions = false; callbacks.onDismiss(repo) })
+                    }
                 }
             }
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().clickable { callbacks.onOpen(repo) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 repo.description?.takeIf(String::isNotBlank)?.let { description ->
-                    Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface,
+                    Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (repo.topics.isNotEmpty()) ChipRow {
                     repo.topics.take(3).forEach { topic ->
-                        Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
                             Text(topic, Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
-                if (extra.isNotBlank()) Text(extra, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary,
+                if (extra.isNotBlank()) Text(extra, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (card.reason.isNotBlank()) Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(card.reason, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
+                if (card.reason.isNotBlank()) Text(card.reason, style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            Spacer(Modifier.height(UiDesign.medium))
-            Row(Modifier.fillMaxWidth().padding(horizontal = UiDesign.small, vertical = UiDesign.xSmall), verticalAlignment = Alignment.CenterVertically) {
-                UiSecondaryButton({ callbacks.onOpen(repo) }) { Text("查看项目") }
-                Spacer(Modifier.weight(1f))
-                if (card.busy) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                Box {
-                    IconButton({ showActions = true }, enabled = !card.busy) { Icon(Icons.Outlined.MoreHoriz, "项目操作 ${repo.fullName}") }
-                    DropdownMenu(showActions, { showActions = false }) {
-                        DropdownMenuItem(text = { Text(when(card.starred) { true -> "取消 Star"; false -> "Star"; null -> "Star（状态未确认）" }) },
-                            enabled = !card.busy, onClick = { showActions = false; callbacks.onStar(repo) })
-                        DropdownMenuItem(text = { Text("Fork") }, enabled = !card.busy, onClick = { showActions = false; callbacks.onFork(repo) })
-                        DropdownMenuItem(text = { Text("交给助手") }, enabled = !card.busy, onClick = { showActions = false; callbacks.onAgent(repo) })
-                    }
-                }
-            }
+            if (showDismiss) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }

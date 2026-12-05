@@ -144,7 +144,9 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                 SettingsSection.entries.forEach { entry ->
                     NavigationDrawerItem(
                         label = { Text(entry.label) },
-
+                        icon = { Icon(entry.icon, null, Modifier.size(20.dp)) },
+                        colors = NavigationDrawerItemDefaults.colors(selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedTextColor = MaterialTheme.colorScheme.primary, selectedIconColor = MaterialTheme.colorScheme.primary),
                         selected = section == entry,
                         onClick = {
                             section = entry
@@ -160,7 +162,11 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()) {
                     // Sidebar is the only category switcher; the header labels the current section.
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
+                        Text("设置", style = MaterialTheme.typography.headlineLarge)
+                        Text("连接、服务与隐私，清楚分组。", style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(24.dp)) }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiDesign.xSmall)) {
@@ -205,7 +211,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                             }
                         } else LazyColumn(
                             Modifier.weight(1f).fillMaxWidth(),
-                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
+                            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
                         ) {
                             if (state.saving) item {
@@ -496,8 +502,11 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
 
 @Composable
 private fun SettingsSection(title: String, icon: ImageVector, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(UiDesign.medium), verticalArrangement = Arrangement.spacedBy(UiDesign.medium)) {
-        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
+    Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.medium)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
+        }
         content()
     }
 }

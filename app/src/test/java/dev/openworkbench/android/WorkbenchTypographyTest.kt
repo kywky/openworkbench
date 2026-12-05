@@ -11,7 +11,7 @@ class WorkbenchTypographyTest {
         assertEquals(15.sp, t.bodyMedium.fontSize)
         assertEquals(12.sp, t.bodySmall.fontSize)
         assertEquals(20.sp, t.titleLarge.fontSize)
-        assertEquals(20.sp, t.headlineLarge.fontSize)
+        assertEquals(28.sp, t.headlineLarge.fontSize)
         assertEquals(t.bodyLarge.fontFamily, t.bodyMedium.fontFamily)
     }
 

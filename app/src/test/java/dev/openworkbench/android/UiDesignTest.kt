@@ -10,7 +10,7 @@ class UiDesignTest {
         assertEquals(8.dp, UiDesign.small)
         assertEquals(16.dp, UiDesign.medium)
         assertEquals(24.dp, UiDesign.large)
-        assertEquals(12.dp, UiDesign.radius)
+        assertEquals(16.dp, UiDesign.radius)
         assertEquals(12.dp, UiDesign.cardGap)
     }
     @Test fun typographyKeepsRequestedBreathingRoom() {

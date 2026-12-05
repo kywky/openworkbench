@@ -159,8 +159,8 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             if (state.loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             state.error?.takeIf(String::isNotBlank)?.let { error -> item { AgentNotice("读取失败", error, warning = true) } }
@@ -185,27 +185,9 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             state.streamingText?.let { partial -> item(key = "streaming") { StreamingAssistantCard(partial) } }
         }
         Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.shape,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AssistChip(
-                        onClick = { showModelPicker = true },
-                        modifier = Modifier.weight(1f).semantics {
-                            contentDescription = selectedModel?.let { "选择模型：${it.name.ifBlank { it.id }}，渠道：${selectedChannel?.name.orEmpty()}" }
-                                ?: "选择模型"
-                        },
-                        trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(16.dp)) },
-                        border = null,
-                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                        label = { Text(selectedModel?.let { "${it.name.ifBlank { it.id }} · ${selectedChannel?.name.orEmpty()}" }
-                            ?: if (state.selection == null) "选择模型" else "原模型不可用，请重选",
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium) },
-                    )
-                    val selection = state.selection
-                    if (selection != null && selectedModel != null && selectedModel.reasoningMode != ReasoningMode.NONE) {
-                        AgentReasoningControl(selection, selectedModel, callbacks.onSelectModel)
-                    }
-                }
                 if (!state.modelConfigured) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("未配置模型", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     UiSecondaryButton(callbacks.onOpenSettings) { Text("去设置") }
@@ -227,6 +209,26 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                         disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
                 )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssistChip(
+                        onClick = { showModelPicker = true },
+                        modifier = Modifier.weight(1f).semantics {
+                            contentDescription = selectedModel?.let { "选择模型：${it.name.ifBlank { it.id }}，渠道：${selectedChannel?.name.orEmpty()}" }
+                                ?: "选择模型"
+                        },
+                        leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary) },
+                        trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(14.dp)) },
+                        border = null,
+                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        label = { Text(selectedModel?.let { "${it.name.ifBlank { it.id }} · ${selectedChannel?.name.orEmpty()}" }
+                            ?: if (state.selection == null) "选择模型" else "原模型不可用，请重选",
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium) },
+                    )
+                    val selection = state.selection
+                    if (selection != null && selectedModel != null && selectedModel.reasoningMode != ReasoningMode.NONE) {
+                        AgentReasoningControl(selection, selectedModel, callbacks.onSelectModel)
+                    }
+                }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     UiSecondaryButton(onClick = { showPrompts = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                         Icon(Icons.Outlined.Lightbulb, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
@@ -412,9 +414,11 @@ private fun ContextCard(repository: GithubRepository?, callbacks: AgentCallbacks
 @Composable
 private fun StreamingAssistantCard(partial: String) {
     Card(Modifier.fillMaxWidth(), shape = UiDesign.shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent)) {
+        Column(Modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(8.dp))
                 Text("助手", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Text("正在生成…", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
@@ -433,7 +437,8 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
         "user" -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer,
-                shape = UiDesign.shape,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.widthIn(max = 300.dp),
             ) {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -446,9 +451,10 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
             }
         }
         "assistant" -> Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape,
-            color = MaterialTheme.colorScheme.surface) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            color = Color.Transparent) {
+            Column(Modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                     Text("工作台助手", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (body.isNotEmpty()) MarkdownContent(body, onOpenHttps)

@@ -107,8 +107,13 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                         IconButton(c::back) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "返回", Modifier.size(22.dp)) }
                     }
                 },
-                title = { Text(pageTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = {
+                title = {
+                    val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
+                    Text(if (brandHeader) "OPENWORKBENCH" else pageTitle,
+                        style = if (brandHeader) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleLarge,
+                        color = if (brandHeader) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }, actions = {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
                     Icon(Icons.Outlined.Add, "新对话", Modifier.size(22.dp))
                 }
@@ -143,7 +148,8 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         bottomBar = {
             if (state.page !in setOf(AppPage.SETTINGS, AppPage.TASKS) && !keyboardVisible) Column(
                 Modifier.background(MaterialTheme.colorScheme.surface).navigationBarsPadding()) {
-                Spacer(Modifier.height(UiDesign.medium))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Spacer(Modifier.height(UiDesign.xSmall))
                 NavigationBar(modifier = Modifier.height(navigationHeight), windowInsets = WindowInsets(0, 0, 0, 0),
                     containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                     listOf(Triple(AppPage.DISCOVER, "发现", Icons.Outlined.Explore), Triple(AppPage.REPOSITORIES, "仓库", Icons.Outlined.Folder), Triple(AppPage.ASSISTANT, "助手", Icons.Outlined.AutoAwesome)).forEach { (page, title, icon) ->

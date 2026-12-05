@@ -50,7 +50,7 @@ fun ModelsSettingsPanel(
 
     LazyColumn(
         modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
     ) {
         item {
