@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -127,26 +129,28 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
         callbacks.onSavePreferences(saved, null)
     }
 
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     ModalNavigationDrawer(
-        modifier = modifier,
+        modifier = modifier.testTag("settings-left-drawer"),
         drawerState = drawerState,
+        gesturesEnabled = true,
         drawerContent = {
             ModalDrawerSheet {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("设置类别", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                     Text("每个分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                HorizontalDivider()
+                Spacer(Modifier.height(UiDesign.medium))
                 SettingsSection.entries.forEach { entry ->
                     NavigationDrawerItem(
                         label = { Text(entry.label) },
-                        icon = { Icon(entry.icon, null) },
+
                         selected = section == entry,
                         onClick = {
                             section = entry
                             scope.launch { drawerState.close() }
                         },
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp).testTag("settings-drawer:${entry.name}"),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("settings-drawer:${entry.name}"),
                     )
                 }
             }
@@ -158,12 +162,11 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                     // Sidebar is the only category switcher; the header labels the current section.
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(24.dp)) }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiDesign.xSmall)) {
                                 Text(section.label, style = MaterialTheme.typography.titleSmall)
-                                Text("每个分区单独保存 · 凭据只在设置中填写", style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(20.dp)) }
                         }
                     }
                     key(section) {
@@ -187,14 +190,14 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                     modifier = Modifier.weight(1f).fillMaxWidth(),
                                 )
                                 Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                                    shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                                    Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text("当前对话模型", style = MaterialTheme.typography.labelMedium)
                                             Text(state.preferences.model.ifBlank { "尚未选择" }, style = MaterialTheme.typography.bodySmall,
                                                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                         }
-                                        TextButton(onClick = { showTestConfirm = true },
+                                        UiSecondaryButton(onClick = { showTestConfirm = true },
                                             modifier = Modifier.semantics { contentDescription = "测试当前对话模型" },
                                             enabled = state.hasModelKey && state.preferences.model.isNotBlank() && !state.saving) { Text("测试连接") }
                                     }
@@ -202,8 +205,8 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                             }
                         } else LazyColumn(
                             Modifier.weight(1f).fillMaxWidth(),
-                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
-                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
+                            verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
                         ) {
                             if (state.saving) item {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -225,10 +228,10 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                         SettingsSection("连接状态", Icons.Outlined.AccountCircle) {
                                             Surface(
                                                 Modifier.fillMaxWidth(),
-                                                shape = RoundedCornerShape(16.dp),
+                                                shape = UiDesign.shape,
                                                 color = if (state.account != null) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
                                             ) {
-                                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Text(
                                                         when {
                                                             state.account != null -> "已连接 GitHub"
@@ -251,12 +254,12 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                     )
                                                 }
                                             }
-                                            if (!githubEditing) TextButton({ githubEditing = true }, enabled = !state.saving) { Text("修改登录配置") }
+                                            if (!githubEditing) UiSecondaryButton({ githubEditing = true }, enabled = !state.saving) { Text("修改登录配置") }
                                             else {
                                                 SettingsDescription("密码和验证码只在 GitHub 官方网页输入，不在 App 或聊天中填写。")
                                                 if (state.account != null || state.hasGithubToken) {
-                                                    TextButton({ closeGithubEditor() }, enabled = !state.saving) { Text("收起登录配置") }
-                                                    TextButton({ showDisconnectConfirm = true }, enabled = state.hasGithubToken && !state.saving) { Text("断开本机 GitHub 连接") }
+                                                    UiSecondaryButton({ closeGithubEditor() }, enabled = !state.saving) { Text("收起登录配置") }
+                                                    UiSecondaryButton({ showDisconnectConfirm = true }, enabled = state.hasGithubToken && !state.saving) { Text("断开本机 GitHub 连接") }
                                                 }
                                             }
                                         }
@@ -273,7 +276,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                     if (githubEditing && githubLoginMethod == "device") item {
                                         SettingsSection("浏览器授权配置", Icons.Outlined.OpenInNew) {
                                             SettingsDescription("Device Flow 需要自行注册 GitHub OAuth App，并启用 Enable Device Flow。本开发版没有内置 Client ID，也不需要 Client Secret。")
-                                            TextButton({ callbacks.onOpenHttps("https://github.com/settings/developers") }) {
+                                            UiSecondaryButton({ callbacks.onOpenHttps("https://github.com/settings/developers") }) {
                                                 Text("前往 GitHub OAuth App 设置（HTTPS）")
                                             }
                                             OutlinedTextField(
@@ -282,7 +285,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                 Modifier.fillMaxWidth(), singleLine = true,
                                                 label = { Text("OAuth Client ID（公开值）") },
                                                 supportingText = { Text("注册后复制公开 Client ID，先保存，再发起登录。") },
-                                                shape = RoundedCornerShape(16.dp),
+                                                shape = UiDesign.shape,
                                             )
                                             SettingsToggle(
                                                 "允许私有仓库登录范围",
@@ -306,10 +309,10 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                 },
                                                 warning = includePrivate,
                                             )
-                                            OutlinedButton({ saveGithubSettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
+                                            UiSecondaryButton({ saveGithubSettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
                                                 Text("先保存 GitHub 配置")
                                             }
-                                            Button(
+                                            UiPrimaryButton(
                                                 {
                                                     if (includePrivate) showPrivateLoginConfirm = true else callbacks.onDeviceLogin(false, includeWorkflow)
                                                 },
@@ -334,7 +337,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                     if (githubEditing && githubLoginMethod == "token") item {
                                         SettingsSection("个人访问 Token", Icons.Outlined.Key) {
                                             SettingsDescription("备用方式 · 不需要 OAuth Client ID。优先使用短期、限定仓库的细粒度 PAT。")
-                                            TextButton(
+                                            UiSecondaryButton(
                                                 { showToken = !showToken; if (!showToken) newGithubToken = "" },
                                                 Modifier.fillMaxWidth(),
                                             ) {
@@ -343,9 +346,9 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                 Text(if (showToken) "收起 Token 登录" else "使用个人访问 Token 登录")
                                             }
                                             if (showToken) {
-                                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                                Spacer(Modifier.height(UiDesign.medium))
                                                 SettingsDescription("细粒度与经典 PAT 均可输入，但各操作权限不同。只读代码从 Contents: Read 开始，写入或 Actions 权限按需添加；连接成功不代表拥有全部写权限。")
-                                                TextButton({ callbacks.onOpenHttps("https://github.com/settings/personal-access-tokens") }) {
+                                                UiSecondaryButton({ callbacks.onOpenHttps("https://github.com/settings/personal-access-tokens") }) {
                                                     Text("前往 GitHub 细粒度 Token 设置（HTTPS）")
                                                 }
                                                 OutlinedTextField(
@@ -354,10 +357,10 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                     label = { Text("新的 GitHub Token") },
                                                     visualTransformation = PasswordVisualTransformation(),
                                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                                                    shape = RoundedCornerShape(16.dp),
+                                                    shape = UiDesign.shape,
                                                 )
                                                 SettingsDescription("空白不替换已有凭据。Token 只进入宿主连接回调，不进入偏好或聊天；验证账号后安全保存。")
-                                                OutlinedButton(
+                                                UiSecondaryButton(
                                                     { val token = newGithubToken; newGithubToken = ""; callbacks.onConnectToken(token) },
                                                     Modifier.fillMaxWidth(),
                                                     enabled = newGithubToken.isNotBlank() && !state.saving,
@@ -378,7 +381,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                 Modifier.fillMaxWidth(), minLines = 2, maxLines = 4,
                                                 label = { Text("兴趣 Topic（逗号或换行分隔）") },
                                                 supportingText = { Text("例如 android、kotlin、python。") },
-                                                shape = RoundedCornerShape(16.dp),
+                                                shape = UiDesign.shape,
                                             )
                                         }
                                     }
@@ -390,18 +393,18 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                                 preferences.continueInBackground,
                                             ) { preferences = preferences.copy(continueInBackground = it) }
                                             Text("并行读取上限", style = MaterialTheme.typography.labelMedium)
-                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 (1..4).forEach { count -> FilterChip(selected = preferences.maxParallelReads == count, enabled = !state.saving,
                                                     onClick = { preferences = preferences.copy(maxParallelReads = count) }, label = { Text("$count") }) }
                                             }
                                             Text("并行构建上限", style = MaterialTheme.typography.labelMedium)
-                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 (1..2).forEach { count -> FilterChip(selected = preferences.maxParallelBuilds == count, enabled = !state.saving,
                                                     onClick = { preferences = preferences.copy(maxParallelBuilds = count) }, label = { Text("$count") }) }
                                             }
                                             SettingsDescription("已保存：并行读取 ${state.preferences.maxParallelReads}，并行构建 ${state.preferences.maxParallelBuilds}。这是宿主上限，不代表提供完整构建环境或保证后台运行。")
                                             state.capabilityText?.takeIf(String::isNotBlank)?.let { SettingsDescription(it) }
-                                            Button({ saveDiscoverySettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
+                                            UiPrimaryButton({ saveDiscoverySettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
                                                 Text("保存发现与后台配置")
                                             }
                                         }
@@ -421,19 +424,18 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                         SettingsDescription("按仓库与模型连接核对。撤销操作针对该仓库的后续模型访问，不撤回已发送的数据。")
                                     }
                                     items(state.privateAuthorizations.distinctBy { "${it.repoId}:${it.modelScope}" }, key = { "private:${it.repoId}:${it.modelScope}" }) { authorization ->
-                                        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
+                                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Icon(Icons.Outlined.Lock, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                                                     Text(state.repositoryNames[authorization.repoId] ?: "仓库 ID ${authorization.repoId}（名称尚未加载）",
                                                         Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                                                 }
-                                                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                                                    SelectionContainer { Text("模型范围：${authorization.modelScope}", Modifier.padding(10.dp),
+                                                Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                                                    SelectionContainer { Text("模型范围：${authorization.modelScope}", Modifier.padding(8.dp),
                                                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)) }
                                                 }
-                                                TextButton({ callbacks.onRevokePrivate(authorization.repoId) }, enabled = !state.saving) { Text("撤销此仓库的模型上下文授权") }
+                                                UiSecondaryButton({ callbacks.onRevokePrivate(authorization.repoId) }, enabled = !state.saving) { Text("撤销此仓库的模型上下文授权") }
                                             }
                                         }
                                     }
@@ -441,20 +443,20 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                 SettingsSection.ABOUT -> {
                                     item {
                                         SettingsSection("外观", Icons.Outlined.Palette) {
-                                            SettingsDescription("日间采用暖白茶绿，夜间采用深海靛蓝。只改变本App外观，不修改系统主题、连接配置或密钥。")
+                                            SettingsDescription("日间和夜间使用统一中性色。只改变本App外观，不修改系统主题、连接配置或密钥。")
                                             AppThemeMode.entries.forEach { mode ->
                                                 Surface(onClick = { if (!state.saving) preferences = preferences.copy(themeMode = mode) },
                                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !state.saving,
-                                                    shape = RoundedCornerShape(14.dp),
+                                                    shape = UiDesign.shape,
                                                     color = if (preferences.themeMode == mode) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow) {
-                                                    Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                    Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                                         RadioButton(selected = preferences.themeMode == mode,
                                                             onClick = { preferences = preferences.copy(themeMode = mode) }, enabled = !state.saving)
                                                         Text(mode.label, style = MaterialTheme.typography.bodyMedium)
                                                     }
                                                 }
                                             }
-                                            Button({ saveAppearanceSettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
+                                            UiPrimaryButton({ saveAppearanceSettings() }, Modifier.fillMaxWidth(), enabled = !state.saving) {
                                                 Text("保存外观设置")
                                             }
                                         }
@@ -463,7 +465,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                         SettingsSection("关于开发版", Icons.Outlined.Info) {
                                             Text("开源工作台 · $installedVersion", style = MaterialTheme.typography.titleSmall)
                                             SettingsDescription("安装包：${context.packageName}\n版本来自当前已安装应用信息，不靠文件名推断。")
-                                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                            Spacer(Modifier.height(UiDesign.medium))
                                             SettingsDescription("系统 Keystore、后台执行、真实 GitHub 账号与真实模型服务仍需用户自行逐项验收。自动测试通过不等于线上服务已验证。")
                                         }
                                     }
@@ -476,37 +478,27 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
         }
     }
 
+    }
     if (showPrivateLoginConfirm) AlertDialog(onDismissRequest = { showPrivateLoginConfirm = false }, title = { Text("确认宽泛私有仓库权限") },
         text = { Text("repo OAuth 范围包含私有仓库与写入能力，不是只读授权。GitHub 将显示最终权限；这不授权模型读取私有代码。是否继续设备登录？") },
-        confirmButton = { TextButton({ showPrivateLoginConfirm = false; callbacks.onDeviceLogin(true, includeWorkflow) }) { Text("继续至 GitHub 确认") } },
-        dismissButton = { TextButton({ showPrivateLoginConfirm = false }) { Text("取消") } })
+        confirmButton = { UiSecondaryButton({ showPrivateLoginConfirm = false; callbacks.onDeviceLogin(true, includeWorkflow) }) { Text("继续至 GitHub 确认") } },
+        dismissButton = { UiSecondaryButton({ showPrivateLoginConfirm = false }) { Text("取消") } })
     if (showTestConfirm) AlertDialog(onDismissRequest = { showTestConfirm = false }, title = { Text("显式测试当前对话模型") },
         text = { Text("使用当前对话所选模型的已保存配置和密钥调用 API，可能消耗额度；不会测试或改动新对话默认模型。一次成功不证明思考或工具能力可用。打开设置或主页不会自动测试。是否发起？") },
-        confirmButton = { TextButton(onClick = { showTestConfirm = false; callbacks.onTestModel() },
+        confirmButton = { UiSecondaryButton(onClick = { showTestConfirm = false; callbacks.onTestModel() },
             enabled = state.hasModelKey && state.preferences.model.isNotBlank() && !state.saving) { Text("调用 API 测试") } },
-        dismissButton = { TextButton({ showTestConfirm = false }) { Text("取消") } })
+        dismissButton = { UiSecondaryButton({ showTestConfirm = false }) { Text("取消") } })
     if (showDisconnectConfirm) AlertDialog(onDismissRequest = { showDisconnectConfirm = false }, title = { Text("断开本机 GitHub 连接？") },
         text = { Text("只请求清除本机连接，不表示 GitHub 网站上的 OAuth 授权或 Token 已被撤销。可在 GitHub 设置中撤销远端授权。") },
-        confirmButton = { TextButton({ showDisconnectConfirm = false; newGithubToken = ""; callbacks.onDisconnect() }) { Text("断开本机连接") } },
-        dismissButton = { TextButton({ showDisconnectConfirm = false }) { Text("保留") } })
+        confirmButton = { UiSecondaryButton({ showDisconnectConfirm = false; newGithubToken = ""; callbacks.onDisconnect() }) { Text("断开本机连接") } },
+        dismissButton = { UiSecondaryButton({ showDisconnectConfirm = false }) { Text("保留") } })
 }
 
 @Composable
 private fun SettingsSection(title: String, icon: ImageVector, content: @Composable ColumnScope.() -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 0.5.dp)
-            content()
-        }
+    Column(Modifier.fillMaxWidth().padding(UiDesign.medium), verticalArrangement = Arrangement.spacedBy(UiDesign.medium)) {
+        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
+        content()
     }
 }
 
@@ -517,7 +509,7 @@ private fun SettingsDescription(text: String) {
 
 @Composable
 private fun SettingsToggle(title: String, detail: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             Switch(checked, onChange, modifier = Modifier.semantics { contentDescription = title })
@@ -530,10 +522,10 @@ private fun SettingsToggle(title: String, detail: String, checked: Boolean, onCh
 private fun DeviceCodeCard(device: DeviceLoginUi, onCancel: () -> Unit, onOpenHttps: (String) -> Unit) {
     Surface(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = UiDesign.shape,
         color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
-        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text("设备登录状态：${device.status}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text("只显示需输入到 GitHub 的 User Code，不显示设备凭据或 Token。", style = MaterialTheme.typography.bodySmall)
             SelectionContainer {
@@ -542,11 +534,11 @@ private fun DeviceCodeCard(device: DeviceLoginUi, onCancel: () -> Unit, onOpenHt
             device.expiresAtLabel?.let { Text("截止：$it", style = MaterialTheme.typography.labelSmall) }
             if (settingsHttpsLink(device.verificationUri)) {
                 SelectionContainer { Text(device.verificationUri, style = MaterialTheme.typography.bodySmall) }
-                OutlinedButton({ onOpenHttps(device.verificationUri) }, Modifier.fillMaxWidth()) {
+                UiSecondaryButton({ onOpenHttps(device.verificationUri) }, Modifier.fillMaxWidth()) {
                     Text("打开 GitHub 验证页（HTTPS）")
                 }
             } else Text("验证链接不符合 HTTPS 安全要求，未提供打开操作。", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-            TextButton(onCancel) { Text("停止本次设备登录") }
+            UiSecondaryButton(onCancel) { Text("停止本次设备登录") }
         }
     }
 }
@@ -555,10 +547,10 @@ private fun DeviceCodeCard(device: DeviceLoginUi, onCancel: () -> Unit, onOpenHt
 private fun SettingsNotice(title: String, message: String, warning: Boolean = false) {
     Surface(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = UiDesign.shape,
         color = if (warning) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
             Text(message, style = MaterialTheme.typography.bodySmall)
         }

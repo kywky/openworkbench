@@ -1,0 +1,45 @@
+{
+  "version": "0.8.0-dev",
+  "versionCode": 28,
+  "build": {
+    "job": "bash-1fa96a05d087478e",
+    "exitCode": 0,
+    "result": "BUILD SUCCESSFUL",
+    "duration": "2m 27s"
+  },
+  "junit": {
+    "core": {
+      "tests": 274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "coreResultsReused": true,
+  "instrumentation": {
+    "testsCompiled": 21,
+    "executed": false
+  },
+  "apk": {
+    "bytes": 19484361,
+    "sha256": "545bb4f807963c7cd645800cda35308239b2e44a2e2e6cc06db49369c2009c1f",
+    "certificateSha256": "fee9603a39ae38bba928dbd2f96304265463f5b64550e65ad99fd980bf441517",
+    "v2Verified": true,
+    "zipIntegrity": true
+  },
+  "testApkSha256": "694c2a378935c93b5a5d802f7e730b990205e5479a09e7ef2dd4df3069565976",
+  "protectedFilesByteUnchanged": 63,
+  "baselineCommit": "e112623",
+  "scope": "UI/layout only; no functional or logical changes intended; protected source verified",
+  "gitTracking": true,
+  "remoteUpload": false,
+  "installed": false,
+  "realCredentialsRead": false,
+  "design": "neutral 20/15/12sp, 1.5 line height, 12dp shape, 4/8/16/24dp base spacing, 12dp card gap derived exception"
+}

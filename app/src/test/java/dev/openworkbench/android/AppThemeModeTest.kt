@@ -35,10 +35,10 @@ class AppThemeModeTest {
         assertEquals(before.state.preferences.model, after.state.preferences.model)
         assertEquals(AppThemeMode.DARK, after.state.preferences.themeMode)
     }
-    @Test fun chosenDayAndNightPalettesAreBAndC() {
-        assertEquals(Color(0xFFF7F5EF), WorkbenchLightColors.background)
-        assertEquals(Color(0xFF4D6752), WorkbenchLightColors.primary)
-        assertEquals(Color(0xFF111827), WorkbenchDarkColors.background)
-        assertEquals(Color(0xFFA5B4FC), WorkbenchDarkColors.primary)
+    @Test fun chosenDayAndNightPalettesStayNeutral() {
+        assertEquals(Color(0xFFFAFAFA), WorkbenchLightColors.background)
+        assertEquals(Color(0xFF171717), WorkbenchLightColors.primary)
+        assertEquals(Color(0xFF101010), WorkbenchDarkColors.background)
+        assertEquals(Color(0xFFF5F5F5), WorkbenchDarkColors.primary)
     }
 }

@@ -33,8 +33,8 @@ fun DeepSearchReview(c: WorkbenchController, dialog: WorkbenchDialog.DeepSearchR
             OutlinedTextField(topic, { topic = it }, label = { Text("Topic，可留空") })
             OutlinedTextField(license, { license = it }, label = { Text("License，可留空") })
             OutlinedTextField(after, { after = it }, label = { Text("最近推送晚于 YYYY-MM-DD") })
-            Row { Checkbox(forks, { forks = it }); Text("排除 Fork", Modifier.padding(top = 12.dp)) }
-            Row { Checkbox(archived, { archived = it }); Text("排除归档", Modifier.padding(top = 12.dp)) }
+            Row { Checkbox(forks, { forks = it }); Text("排除 Fork", Modifier.padding(top = 16.dp)) }
+            Row { Checkbox(archived, { archived = it }); Text("排除归档", Modifier.padding(top = 16.dp)) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { SearchSort.entries.forEach { value -> FilterChip(sort == value, { sort = value }, label = { Text(value.label) }) } }
             Text(exact?.let { "实际条件预览：$it\n排序：${sort.label}" } ?: "条件无效，请检查数量、日期、Topic或语言。", style = MaterialTheme.typography.bodySmall)
     }, onConfirm = confirm@ {

@@ -19,18 +19,17 @@ internal fun CompactFailureCard(task: TaskRecord) {
     val mandatory = FailureCardPolicy.mustShowFullWarning(task)
     var expanded by remember(task.id, task.detail, task.status) { mutableStateOf(mandatory) }
     val title = when (task.status.lowercase()) { "unknown" -> "结果未知"; "interrupted", "cancelled" -> "回复已停止"; else -> "回复失败" }
-    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.errorContainer,
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.errorContainer) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth()) {
                 Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                if (!mandatory) TextButton(onClick = { expanded = !expanded }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                if (!mandatory) UiSecondaryButton(onClick = { expanded = !expanded }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                     Text(if (expanded) "收起详情" else "失败详情", style = MaterialTheme.typography.labelSmall)
                 }
             }
             if (mandatory) Text("结果未知或远端写入尚未核实：只读核查，不自动重放，不宣称已回滚。", style = MaterialTheme.typography.bodySmall)
             if (expanded || mandatory) Text(task.detail.ifBlank { FailureCardPolicy.summary(task) }, style = MaterialTheme.typography.bodySmall)
-            else Text(FailureCardPolicy.summary(task), style = MaterialTheme.typography.bodySmall, maxLines = 3,
+            else Text(FailureCardPolicy.summary(task), style = MaterialTheme.typography.bodySmall, maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }

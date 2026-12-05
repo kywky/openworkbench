@@ -30,9 +30,9 @@ class FullWorkbenchUiTest {
             SideEffect { background = color }
             Text("Fixture theme")
         } }
-        compose.runOnIdle { assertEquals(Color(0xFF111827), background); mode.value = AppThemeMode.LIGHT }
-        compose.runOnIdle { assertEquals(Color(0xFFF7F5EF), background); mode.value = AppThemeMode.SYSTEM }
-        compose.runOnIdle { assertEquals(Color(0xFFF7F5EF), background) }
+        compose.runOnIdle { assertEquals(Color(0xFF101010), background); mode.value = AppThemeMode.LIGHT }
+        compose.runOnIdle { assertEquals(Color(0xFFFAFAFA), background); mode.value = AppThemeMode.SYSTEM }
+        compose.runOnIdle { assertEquals(Color(0xFFFAFAFA), background) }
     }
 
     @Test fun appearanceSelectionOnlySavesChosenModeAndLeavesConnectionFieldsAlone() {

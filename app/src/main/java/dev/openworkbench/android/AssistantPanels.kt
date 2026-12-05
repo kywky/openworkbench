@@ -51,7 +51,7 @@ fun ModelsSettingsPanel(
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
     ) {
         item {
             Text("服务渠道", style = MaterialTheme.typography.titleMedium)
@@ -59,16 +59,16 @@ fun ModelsSettingsPanel(
         }
         if (saving) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
         item {
-            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape, color = MaterialTheme.colorScheme.secondaryContainer) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("新对话默认模型", style = MaterialTheme.typography.labelMedium)
                             Text(defaultModel?.let { "${it.name.ifBlank { it.id }} · ${defaultChannel?.name.orEmpty()}" }
                                 ?: if (defaultSelection == null) "尚未选择" else "原模型不可用，请重新选择",
                                 style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
-                        TextButton(onClick = { defaultPicker = true }, enabled = !saving && channels.any { it.models.isNotEmpty() }) { Text("选择默认模型") }
+                        UiSecondaryButton(onClick = { defaultPicker = true }, enabled = !saving && channels.any { it.models.isNotEmpty() }) { Text("选择默认模型") }
                     }
                     PanelHint("只用于新对话，不修改已有会话的模型或思考选择。")
                 }
@@ -77,21 +77,20 @@ fun ModelsSettingsPanel(
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("已配置渠道", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                TextButton(onClick = { editing = null; editorVisible = true }, enabled = !saving) { Text("新增渠道") }
+                UiSecondaryButton(onClick = { editing = null; editorVisible = true }, enabled = !saving) { Text("新增渠道") }
             }
         }
         if (channels.isEmpty()) item { PanelHint("先添加一个渠道，再手填平台提供的模型 ID。密钥可以稍后配置。") }
         items(channels, key = { it.id }) { channel ->
             var showActions by remember(channel.id) { mutableStateOf(false) }
-            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                Column(Modifier.padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
+                Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(channel.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             PanelHint("${channel.apiProtocol.label} · ${channel.models.size} 个模型 · ${if (channel.id in keyChannelIds) "已配置密钥" else "未配置密钥"}")
                         }
-                        TextButton(onClick = { editing = channel; editorVisible = true }, enabled = !saving) { Text("编辑") }
+                        UiSecondaryButton(onClick = { editing = channel; editorVisible = true }, enabled = !saving) { Text("编辑") }
                         Box {
                             IconButton(onClick = { showActions = true }, enabled = !saving) { Icon(Icons.Outlined.MoreVert, "渠道操作 ${channel.name}", Modifier.size(20.dp)) }
                             DropdownMenu(showActions, { showActions = false }) {
@@ -245,8 +244,8 @@ private fun ChannelEditorSheet(
             }
             LazyColumn(
                 Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 520.dp).testTag("channel-editor-list"),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
             ) {
             if (editorTab == "connection") {
             item { PanelHint("连接信息仅属于本渠道。临时密钥不进入保存状态；改变地址后的复用由宿主确认。") }
@@ -280,7 +279,7 @@ private fun ChannelEditorSheet(
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("模型与调用能力", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                    TextButton(onClick = {
+                    UiSecondaryButton(onClick = {
                         val draft = PanelModelDraft(model = ModelPreset(id = ""))
                         models = models + draft
                         expanded = draft.rowId
@@ -289,12 +288,12 @@ private fun ChannelEditorSheet(
                 PanelHint("显示名只用于辨认，调用使用准确 ID。能力配置必须匹配平台实际支持。")
             }
             item {
-                FilledTonalButton(onClick = ::fetchCatalog, enabled = !saving && !catalogLoading && baseUrl.isNotBlank() && (hasKey || newKey.isNotBlank()),
+                UiSecondaryButton(onClick = ::fetchCatalog, enabled = !saving && !catalogLoading && baseUrl.isNotBlank() && (hasKey || newKey.isNotBlank()),
                     modifier = Modifier.fillMaxWidth()) { Text(if (catalogLoading) "正在拉取模型列表…" else "拉取模型列表") }
                 PanelHint("仅点击拉取时请求此渠道的 /models，不自动使用其他渠道 Key。服务不提供列表时仍可手填。")
                 if (catalogLoading) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
-                    TextButton(onClick = { invalidateCatalog(); catalog = ModelCatalogUiResult(error = "已停止拉取，原有编辑保留，可继续手填。") }) { Text("停止拉取") }
+                    UiSecondaryButton(onClick = { invalidateCatalog(); catalog = ModelCatalogUiResult(error = "已停止拉取，原有编辑保留，可继续手填。") }) { Text("停止拉取") }
                 }
                 catalog?.let { result -> ModelCatalogSelection(result, models.map { it.model }, catalogSelected, catalogQuery,
                     onQuery = { catalogQuery = it }, onSelected = { catalogSelected = it }, enabled = !saving && !catalogLoading,
@@ -310,10 +309,10 @@ private fun ChannelEditorSheet(
             }
             items(models, key = { it.rowId }) { draft ->
                 val model = draft.model
-                OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
+                OutlinedCard(Modifier.fillMaxWidth(), shape = UiDesign.shape,
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { expanded = if (expanded == draft.rowId) null else draft.rowId }, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        UiSecondaryButton(onClick = { expanded = if (expanded == draft.rowId) null else draft.rowId }, modifier = Modifier.fillMaxWidth()) {
                             Text(model.name.ifBlank { model.id.ifBlank { "未填写模型" } }, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(if (expanded == draft.rowId) "收起" else "编辑")
                         }
@@ -356,23 +355,23 @@ private fun ChannelEditorSheet(
                                     }
                                 }
                             }
-                            TextButton(onClick = { removeModel = draft }, enabled = !saving) { Text("移除此模型") }
+                            UiSecondaryButton(onClick = { removeModel = draft }, enabled = !saving) { Text("移除此模型") }
                         }
                     }
                 }
             }
             }
             }
-            error?.let { message -> Text(message, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            error?.let { message -> Text(message, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 0.5.dp)
+            Spacer(Modifier.height(UiDesign.medium))
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (catalogLoading && editorTab == "connection") TextButton(onClick = {
+                if (catalogLoading && editorTab == "connection") UiSecondaryButton(onClick = {
                     invalidateCatalog(); catalog = ModelCatalogUiResult(error = "已停止拉取，原有编辑保留，可继续手填。")
                 }) { Text("停止拉取") }
                 Spacer(Modifier.weight(1f))
-                TextButton(onClick = ::dismiss, enabled = !saving) { Text("取消") }
-                Button(onClick = ::submit, enabled = !saving && !catalogLoading, shape = RoundedCornerShape(14.dp)) {
+                UiSecondaryButton(onClick = ::dismiss, enabled = !saving) { Text("取消") }
+                UiPrimaryButton(onClick = ::submit, enabled = !saving && !catalogLoading) {
                     Text(if (saving) "正在保存…" else "保存渠道")
                 }
             }
@@ -413,18 +412,18 @@ fun AssistantModelPicker(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(if (selectingDefault) "选择新对话默认模型" else "选择模型", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    TextButton(onClick = { onDismiss(); onManage() }, modifier = Modifier.testTag("model-picker-manage")) { Text("管理") }
+                    UiSecondaryButton(onClick = { onDismiss(); onManage() }, modifier = Modifier.testTag("model-picker-manage")) { Text("管理") }
                     IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, "关闭模型选择", Modifier.size(20.dp)) }
                 }
                 PanelHint(if (selectingDefault) "只用于新对话，不改变当前对话的模型或思考选择；选择不会发请求。" else "保留当前历史，用于下一次回复；选择不会发请求。")
-                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("搜索模型或渠道") }, shape = RoundedCornerShape(14.dp))
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("搜索模型或渠道") }, shape = UiDesign.shape)
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 480.dp).testTag("assistant-model-list"),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             if (filtered.isEmpty()) item { PanelHint(if (channels.isEmpty()) "还没有渠道，请先配置。" else "没有匹配模型。") }
             filtered.forEach { (channel, models) ->
                 item(key = "channel:${channel.id}") {
-                    Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(channel.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(channel.apiProtocol.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
@@ -435,11 +434,11 @@ fun AssistantModelPicker(
                     Surface(onClick = {
                         onSelect(ModelSelection(channel.id, model.id, if (selected) selection?.reasoning.orEmpty() else ""))
                         onDismiss()
-                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(14.dp),
+                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp), shape = UiDesign.shape,
                         color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest) {
-                        Row(Modifier.padding(start = 4.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(selected = selected, onClick = null)
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(model.name.ifBlank { model.id }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(model.id, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 PanelHint("${channel.name} · ${if (selected) "已选 · " else ""}${if (channel.id in keyChannelIds) "密钥已配置" else "需要配置密钥"}")
@@ -475,21 +474,21 @@ fun AssistantHistorySheet(
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("对话历史", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { onNew(); onDismiss() }) { Icon(Icons.Outlined.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("新对话") }
+                    UiSecondaryButton(onClick = { onNew(); onDismiss() }) { Icon(Icons.Outlined.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("新对话") }
                     IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, "关闭对话历史", Modifier.size(20.dp)) }
                 }
                 PanelHint("按最近更新排序。新建保留原会话，不覆盖已有记录。")
-                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("搜索对话标题") }, shape = RoundedCornerShape(14.dp))
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("搜索对话标题") }, shape = UiDesign.shape)
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 480.dp).testTag("assistant-history-list"),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             if (filtered.isEmpty()) item { PanelHint(if (conversations.isEmpty()) "暂无对话记录。" else "没有匹配标题。") }
             items(filtered, key = { it.id }) { conversation ->
                 val selected = conversation.id == currentId
                 var showActions by remember(conversation.id) { mutableStateOf(false) }
                 Surface(onClick = { onSelect(conversation.id); onDismiss() }, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-                    shape = RoundedCornerShape(14.dp), color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest) {
-                    Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    shape = UiDesign.shape, color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest) {
+                    Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(conversation.title.ifBlank { "新对话" }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             PanelHint("${conversation.messages.size} 条消息${if (selected) " · 当前对话" else ""}")
@@ -512,8 +511,8 @@ fun AssistantHistorySheet(
             var title by remember { mutableStateOf(conversation.title) }
             AlertDialog(onDismissRequest = { renaming = null }, title = { Text("重命名对话") },
                 text = { OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("对话标题") }) },
-                confirmButton = { TextButton(enabled = title.isNotBlank(), onClick = { onRename(conversation.id, title.trim()); renaming = null }) { Text("保存") } },
-                dismissButton = { TextButton(onClick = { renaming = null }) { Text("取消") } })
+                confirmButton = { UiSecondaryButton(enabled = title.isNotBlank(), onClick = { onRename(conversation.id, title.trim()); renaming = null }) { Text("保存") } },
+                dismissButton = { UiSecondaryButton(onClick = { renaming = null }) { Text("取消") } })
         }
     }
     deleting?.let { conversation ->
@@ -537,6 +536,6 @@ private fun PanelConfirmation(
     onConfirm: () -> Unit,
 ) {
     AlertDialog(onDismissRequest = onDismiss, title = { Text(title) }, text = { Text(message) },
-        confirmButton = { TextButton(onClick = onConfirm, enabled = enabled) { Text(action) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } })
+        confirmButton = { UiSecondaryButton(onClick = onConfirm, enabled = enabled) { Text(action) } },
+        dismissButton = { UiSecondaryButton(onClick = onDismiss) { Text("取消") } })
 }

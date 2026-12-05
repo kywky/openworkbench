@@ -141,13 +141,13 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             IconButton(onClick = { showHistory = true }) { Icon(Icons.Outlined.History, "对话历史") }
             Text(state.conversationTitle.ifBlank { "新对话" }, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            TextButton(onClick = callbacks.onNewConversation, contentPadding = PaddingValues(horizontal = 8.dp)) {
+            UiSecondaryButton(onClick = callbacks.onNewConversation, contentPadding = PaddingValues(horizontal = 8.dp)) {
                 Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("新对话")
             }
         }
         // Context stays optional and small: one chip, not a card that pushes the conversation down.
         state.contextRepository?.let { repo ->
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 AssistChip(
                     onClick = callbacks.onContextPicker,
                     leadingIcon = { Icon(if (repo.isPrivate) Icons.Outlined.Lock else Icons.Outlined.FolderOpen, null, Modifier.size(16.dp)) },
@@ -159,14 +159,13 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
         ) {
             if (state.loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             state.error?.takeIf(String::isNotBlank)?.let { error -> item { AgentNotice("读取失败", error, warning = true) } }
             if (state.messages.isEmpty() && !state.loading) item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
                     Text("从一个问题开始", style = MaterialTheme.typography.titleMedium)
                     Text("直接输入想法，或点输入区的「灵感」选择开场。",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,9 +184,8 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             }
             state.streamingText?.let { partial -> item(key = "streaming") { StreamingAssistantCard(partial) } }
         }
-        Surface(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.shape,
+            color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AssistChip(
@@ -196,7 +194,6 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                             contentDescription = selectedModel?.let { "选择模型：${it.name.ifBlank { it.id }}，渠道：${selectedChannel?.name.orEmpty()}" }
                                 ?: "选择模型"
                         },
-                        leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(16.dp)) },
                         trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(16.dp)) },
                         border = null,
                         colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
@@ -211,7 +208,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                 }
                 if (!state.modelConfigured) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("未配置模型", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                    TextButton(callbacks.onOpenSettings) { Text("去设置") }
+                    UiSecondaryButton(callbacks.onOpenSettings) { Text("去设置") }
                 }
                 state.sendPolicyMessage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error) }
                 if (state.running) {
@@ -225,13 +222,13 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                     minLines = AssistantComposerPolicy.MIN_LINES, maxLines = AssistantComposerPolicy.MAX_LINES,
                     textStyle = MaterialTheme.typography.bodyMedium,
                     placeholder = { Text("描述想法，或问一个问题…", style = MaterialTheme.typography.bodyMedium) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = UiDesign.shape,
                     colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                         disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
                 )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { showPrompts = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                    UiSecondaryButton(onClick = { showPrompts = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                         Icon(Icons.Outlined.Lightbulb, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
                         Text("灵感", style = MaterialTheme.typography.labelMedium)
                     }
@@ -241,7 +238,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                     IconButton(callbacks.onOpenTasks) { Icon(Icons.Outlined.TaskAlt, "任务与草稿", Modifier.size(20.dp)) }
                     Spacer(Modifier.weight(1f))
                     if (state.running) {
-                        FilledTonalIconButton(onClick = callbacks.onStopReply) { Icon(Icons.Outlined.Stop, "停止本轮回复") }
+                        FilledTonalIconButton(onClick = callbacks.onStopReply, shape = UiDesign.shape) { Icon(Icons.Outlined.Stop, "停止本轮回复") }
                     } else {
                         FilledIconButton(
                             onClick = {
@@ -252,6 +249,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                                 }
                             },
                             enabled = state.sendAllowed && !state.running && composer.isNotBlank(),
+                            shape = UiDesign.shape,
                         ) { Icon(Icons.Outlined.Send, "发送") }
                     }
                 }
@@ -347,10 +345,10 @@ fun TasksScreen(state: TasksUiState, callbacks: TasksCallbacks, modifier: Modifi
     val positions = remember { mutableMapOf<TaskPageSection, LazyListState>() }
     val listState = remember(section) { positions.getOrPut(section) { LazyListState() } }
     Column(modifier.fillMaxSize()) {
-        Surface(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), shape = RoundedCornerShape(16.dp),
+        Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.shape,
             color = MaterialTheme.colorScheme.surfaceContainerLow) {
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("工作记录", style = MaterialTheme.typography.titleMedium)
                     Text("${state.tasks.size} 个任务 · ${state.pendingActions.size} 项审批记录 · ${state.drafts.size} 份草稿",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -361,8 +359,8 @@ fun TasksScreen(state: TasksUiState, callbacks: TasksCallbacks, modifier: Modifi
         ScrollableTabRow(selectedTabIndex = section.ordinal, edgePadding = 12.dp, containerColor = Color.Transparent, divider = {}) {
             TaskPageSection.entries.forEach { item -> Tab(section == item, { section = item }, text = { Text(item.label) }) }
         }
-        LazyColumn(state = listState, modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(state = listState, modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             if (state.loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             state.error?.let { error -> item { AgentNotice("状态读取失败", error, warning = true) } }
             when (section) {
@@ -372,8 +370,8 @@ fun TasksScreen(state: TasksUiState, callbacks: TasksCallbacks, modifier: Modifi
                         Column {
                             TaskRecordCard(task, callbacks.onCancelTask, callbacks.onOpenHttps)
                             if (task.status in setOf("unknown", "accepted") && !task.remoteWriteInFlight) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton({ callbacks.onInspectTask(task) }) { Text("只读核查") }
-                                TextButton({ callbacks.onAbandonTask(task) }) { Text("放弃跟踪（不撤销）") }
+                                UiSecondaryButton({ callbacks.onInspectTask(task) }) { Text("只读核查") }
+                                UiSecondaryButton({ callbacks.onAbandonTask(task) }) { Text("放弃跟踪（不撤销）") }
                             }
                         }
                     }
@@ -394,8 +392,8 @@ fun TasksScreen(state: TasksUiState, callbacks: TasksCallbacks, modifier: Modifi
 
 @Composable
 private fun ContextCard(repository: GithubRepository?, callbacks: AgentCallbacks) {
-    Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), shape = UiDesign.shape, color = MaterialTheme.colorScheme.secondaryContainer) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.FolderOpen, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
@@ -403,19 +401,19 @@ private fun ContextCard(repository: GithubRepository?, callbacks: AgentCallbacks
                     Text(if (repository == null) "无需选择仓库即可聊天" else if (repository.isPrivate) "私有仓库：模型读取须单独授权" else "可选上下文，不代表工具执行许可",
                         style = MaterialTheme.typography.bodySmall)
                 }
-                TextButton(callbacks.onContextPicker) { Text(if (repository == null) "选择" else "更换") }
+                UiSecondaryButton(callbacks.onContextPicker) { Text(if (repository == null) "选择" else "更换") }
                 if (repository != null) IconButton(callbacks.onClearContext) { Icon(Icons.Outlined.Close, "清除仓库上下文，继续普通聊天") }
             }
-            repository?.let { repo -> TextButton({ callbacks.onOpenRepo(repo.id) }) { Text("查看仓库") } }
+            repository?.let { repo -> UiSecondaryButton({ callbacks.onOpenRepo(repo.id) }) { Text("查看仓库") } }
         }
     }
 }
 
 @Composable
 private fun StreamingAssistantCard(partial: String) {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant),
+    Card(Modifier.fillMaxWidth(), shape = UiDesign.shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
-        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("助手", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Text("正在生成…", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -435,10 +433,10 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
         "user" -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 6.dp),
+                shape = UiDesign.shape,
                 modifier = Modifier.widthIn(max = 300.dp),
             ) {
-                Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (body.isNotEmpty()) SelectionContainer { Text(body, style = MaterialTheme.typography.bodyMedium) }
                     if (message.status !in setOf("complete", "completed")) Text(
                         when (message.status) { "queued" -> "已发送，等待回复"; "not_sent" -> "未发出"; "interrupted" -> "已中断"; else -> message.status },
@@ -447,22 +445,21 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
                 }
             }
         }
-        "assistant" -> Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surface, border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+        "assistant" -> Surface(Modifier.fillMaxWidth(), shape = UiDesign.shape,
+            color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("工作台助手", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (body.isNotEmpty()) MarkdownContent(body, onOpenHttps)
                 else Text("（没有文本回复）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                message.repoId?.let { id -> TextButton({ onOpenRepo(id) }) { Text("打开关联仓库") } }
+                message.repoId?.let { id -> UiSecondaryButton({ onOpenRepo(id) }) { Text("打开关联仓库") } }
             }
         }
         "tool" -> {
             var expanded by remember(message.id) { mutableStateOf(false) }
-            Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
+            Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainer) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
                     Row(Modifier.fillMaxWidth().clickable { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.Build, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(6.dp))
@@ -485,7 +482,7 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                 if (body.isNotEmpty()) Text(body, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 12.dp))
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
             }
         }
     }
@@ -498,11 +495,9 @@ private fun PendingActionCard(record: PendingActionRecord, onApprove: (PendingAc
     val isPending = record.status.lowercase() in setOf("pending", "awaiting_approval")
     val hashValid = record.payloadHash.matches(Regex("[a-fA-F0-9]{64}"))
     val canApprove = isPending && hashValid
-    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Card(shape = UiDesign.shape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.VerifiedUser, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
                 Text("单项工具审批 · ${record.status}", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 IconButton({ expanded = !expanded }) { Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (expanded) "收起精确审批信息" else "展开精确审批信息") }
             }
@@ -523,9 +518,9 @@ private fun PendingActionCard(record: PendingActionRecord, onApprove: (PendingAc
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button({ onApprove(record) }, enabled = canApprove && expanded && reviewed,
+                UiPrimaryButton({ onApprove(record) }, enabled = canApprove && expanded && reviewed,
                     modifier = Modifier.semantics { contentDescription = "批准 ${record.toolName}，仅当前精确载荷" }) { Text("批准这一项") }
-                OutlinedButton({ onReject(record) }, enabled = isPending,
+                UiSecondaryButton({ onReject(record) }, enabled = isPending,
                     modifier = Modifier.semantics { contentDescription = "拒绝 ${record.toolName} 本次请求" }) { Text("拒绝") }
             }
         }
@@ -537,15 +532,15 @@ private fun PendingActionCard(record: PendingActionRecord, onApprove: (PendingAc
 private fun ExactPayloadPager(text: String) {
     val pages = remember(text) { exactTextPages(text) }
     var page by remember(text) { mutableIntStateOf(0) }
-    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
-        Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerHighest) {
+        Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SelectionContainer { Text(pages[page], style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)) }
             if (pages.size > 1) {
                 Text("参数分段展示；当前仅一段，请逐段核对完整载荷。", style = MaterialTheme.typography.labelSmall)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    TextButton({ page-- }, enabled = page > 0) { Text("上一段") }
+                    UiSecondaryButton({ page-- }, enabled = page > 0) { Text("上一段") }
                     Text("${page + 1} / ${pages.size}", style = MaterialTheme.typography.labelSmall)
-                    TextButton({ page++ }, enabled = page < pages.lastIndex) { Text("下一段") }
+                    UiSecondaryButton({ page++ }, enabled = page < pages.lastIndex) { Text("下一段") }
                 }
             }
         }
@@ -575,8 +570,8 @@ private fun DraftPreviewCard(draft: DraftBundle, onPublish: (DraftBundle, DraftD
     var choice by remember(draft.id) { mutableStateOf(DraftDelivery.LOCAL) }
     val unknown = draft.state.lowercase() == "unknown"
     val blocked = unknown || draft.state.lowercase() in setOf("publishing", "pushing", "awaiting_approval", "published", "completed", "pr")
-    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(Modifier.fillMaxWidth().padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Card(shape = UiDesign.shape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(draft.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 IconButton({ expanded = !expanded }) { Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, "展开或收起草稿差异") }
@@ -588,16 +583,16 @@ private fun DraftPreviewCard(draft: DraftBundle, onPublish: (DraftBundle, DraftD
             draft.lastError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             if (expanded) {
                 DraftChangesPager(draft)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     DraftDelivery.entries.forEach { delivery -> FilterChip(choice == delivery, { choice = delivery }, label = { Text(delivery.label) }) }
                 }
                 Text(when (choice) { DraftDelivery.LOCAL -> "保持本地草稿，不请求写入 GitHub。"; DraftDelivery.PUSH -> "请求推送当前草稿到显示的分支；宿主仍需最终远端确认。"; DraftDelivery.PR -> "请求发布分支并创建 PR；宿主仍需验证范围与最终确认。" },
                     style = MaterialTheme.typography.bodySmall)
-                Button({ onPublish(draft, choice) }, enabled = !blocked) { Text(if (choice == DraftDelivery.LOCAL) "保留 / 整理本地草稿" else "请求交付 · 需宿主确认") }
+                UiPrimaryButton({ onPublish(draft, choice) }, enabled = !blocked) { Text(if (choice == DraftDelivery.LOCAL) "保留 / 整理本地草稿" else "请求交付 · 需宿主确认") }
             }
             draft.commitSha?.let { SelectionContainer { Text("已记录提交 SHA：$it", style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace)) } }
-            draft.pullRequestUrl?.takeIf(::agentHttpsLink)?.let { url -> TextButton({ onOpenHttps(url) }) { Text("打开已记录的 PR 链接") } }
-            TextButton({ onOpenRepo(draft.repoId) }) { Text("查看仓库") }
+            draft.pullRequestUrl?.takeIf(::agentHttpsLink)?.let { url -> UiSecondaryButton({ onOpenHttps(url) }) { Text("打开已记录的 PR 链接") } }
+            UiSecondaryButton({ onOpenRepo(draft.repoId) }) { Text("查看仓库") }
         }
     }
 }
@@ -610,16 +605,16 @@ private fun DraftChangesPager(draft: DraftBundle) {
         return
     }
     if (draft.changes.size > 1) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        TextButton({ fileIndex-- }, enabled = fileIndex > 0) { Text("上一文件") }
+        UiSecondaryButton({ fileIndex-- }, enabled = fileIndex > 0) { Text("上一文件") }
         Text("文件 ${fileIndex + 1} / ${draft.changes.size}", style = MaterialTheme.typography.labelSmall)
-        TextButton({ fileIndex++ }, enabled = fileIndex < draft.changes.lastIndex) { Text("下一文件") }
+        UiSecondaryButton({ fileIndex++ }, enabled = fileIndex < draft.changes.lastIndex) { Text("下一文件") }
     }
     DraftChangePreview(draft.changes[fileIndex])
 }
 
 @Composable
 private fun DraftChangePreview(change: DraftChange) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(change.path, style = MaterialTheme.typography.titleSmall)
         change.beforeSha?.let { Text("原始 SHA：${it.take(12)}", style = MaterialTheme.typography.labelSmall) }
         Text("前后版本对比（非测试或冲突检查结果）", style = MaterialTheme.typography.labelSmall)
@@ -630,8 +625,8 @@ private fun DraftChangePreview(change: DraftChange) {
 
 @Composable
 private fun VersionPreview(label: String, content: String?, deleted: Boolean, missing: String) {
-    Surface(shape = RoundedCornerShape(12.dp), color = if (deleted) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer) {
-        Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Surface(shape = UiDesign.shape, color = if (deleted) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer) {
+        Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge)
             if (content == null) Text(missing, style = MaterialTheme.typography.bodySmall)
             else {
@@ -648,9 +643,8 @@ private fun VersionPreview(label: String, content: String?, deleted: Boolean, mi
 private fun TaskRecordCard(task: TaskRecord, onCancel: (TaskRecord) -> Unit, onOpenHttps: (String) -> Unit) {
     val status = task.status.lowercase()
     val unknown = status == "unknown" || (task.remoteWriteInFlight && status in setOf("failed", "error", "cancelled", "canceled"))
-    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+    Card(shape = UiDesign.shape, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(task.title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(task.status, style = MaterialTheme.typography.labelSmall, color = if (unknown) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -663,8 +657,8 @@ private fun TaskRecordCard(task: TaskRecord, onCancel: (TaskRecord) -> Unit, onO
             Text(if (task.testsRan) "已记录测试执行；此标记本身不等于测试通过。" else "未记录测试执行，没有测试通过结论。", style = MaterialTheme.typography.labelSmall)
             task.exitCode?.let { Text("已记录退出码：$it", style = MaterialTheme.typography.labelSmall) }
             Row {
-                if (TaskPresentationPolicy.canRequestCancel(task)) TextButton({ onCancel(task) }) { Icon(Icons.Outlined.Stop, null, Modifier.size(18.dp)); Text(" 请求取消") }
-                task.resultUrl?.takeIf(::agentHttpsLink)?.let { url -> TextButton({ onOpenHttps(url) }) { Text("查看已记录结果") } }
+                if (TaskPresentationPolicy.canRequestCancel(task)) UiSecondaryButton({ onCancel(task) }) { Icon(Icons.Outlined.Stop, null, Modifier.size(18.dp)); Text(" 请求取消") }
+                task.resultUrl?.takeIf(::agentHttpsLink)?.let { url -> UiSecondaryButton({ onOpenHttps(url) }) { Text("查看已记录结果") } }
             }
         }
     }
@@ -672,8 +666,8 @@ private fun TaskRecordCard(task: TaskRecord, onCancel: (TaskRecord) -> Unit, onO
 
 @Composable
 private fun AgentNotice(title: String, text: String, warning: Boolean = false) {
-    Surface(shape = RoundedCornerShape(16.dp), color = if (warning) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Surface(shape = UiDesign.shape, color = if (warning) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(text, style = MaterialTheme.typography.bodySmall)
         }

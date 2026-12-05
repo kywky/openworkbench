@@ -1,0 +1,35 @@
+package dev.openworkbench.android
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+/** One shared geometry contract. Card gap is the explicitly requested 12 = 8 + 4 exception. */
+internal object UiDesign {
+    val xSmall = 4.dp
+    val small = 8.dp
+    val medium = 16.dp
+    val large = 24.dp
+    val cardGap = small + xSmall
+    val radius = 12.dp
+    val shape = RoundedCornerShape(radius)
+    val buttonPadding = PaddingValues(horizontal = medium, vertical = small)
+}
+
+@Composable
+internal fun UiPrimaryButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+    contentPadding: PaddingValues = UiDesign.buttonPadding, content: @Composable RowScope.() -> Unit) {
+    Button(onClick, modifier, enabled = enabled, shape = UiDesign.shape, contentPadding = contentPadding, content = content)
+}
+
+/** Secondary actions share geometry but are never another filled visual focal point. */
+@Composable
+internal fun UiSecondaryButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+    contentPadding: PaddingValues = UiDesign.buttonPadding, content: @Composable RowScope.() -> Unit) {
+    TextButton(onClick, modifier, enabled = enabled, shape = UiDesign.shape, contentPadding = contentPadding,
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant), content = content)
+}

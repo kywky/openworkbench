@@ -44,6 +44,19 @@ class SettingsCollapseUiTest {
         compose.runOnIdle { assertEquals(0, changed) }
     }
 
+    @Test fun settingsMenuAndDrawerOpenOnLeftSide() {
+        compose.setContent { OpenWorkbenchTheme(false) { SettingsScreen(SettingsUiState(), callbacks()) } }
+        val root = compose.onNodeWithTag("settings-left-drawer").fetchSemanticsNode().boundsInRoot
+        val menu = compose.onNodeWithContentDescription("选择设置类别")
+        val before = menu.fetchSemanticsNode().boundsInRoot
+        org.junit.Assert.assertTrue(before.center.x < root.center.x)
+        menu.performClick()
+        val item = compose.onNodeWithTag("settings-drawer:GITHUB").fetchSemanticsNode().boundsInRoot
+        org.junit.Assert.assertTrue(item.left < root.center.x)
+        compose.onNodeWithTag("settings-drawer:GITHUB").performClick()
+        compose.onNodeWithText("尚未连接 GitHub").assertIsDisplayed()
+    }
+
     @Test fun activeDeviceAuthorizationIsVisibleAndCanStopWhileConfigurationCollapsed() {
         var stopped = 0
         val state = SettingsUiState(account = GithubUser("fixture-user", 123), hasGithubToken = true,

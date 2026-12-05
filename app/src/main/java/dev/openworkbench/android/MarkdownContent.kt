@@ -225,8 +225,8 @@ private fun MarkdownBlocks(blocks: List<MarkdownBlockUi>, onOpenHttps: (String) 
         when (block) {
             is MarkdownBlockUi.Paragraph -> MarkdownParagraph(block, onOpenHttps)
             is MarkdownBlockUi.CodeBlock -> {
-                Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
-                    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Column(Modifier.fillMaxWidth().padding(UiDesign.medium), verticalArrangement = Arrangement.spacedBy(UiDesign.small)) {
                         if (block.language.isNotBlank()) Text(block.language, style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(block.text, Modifier.fillMaxWidth(), maxLines = 600,

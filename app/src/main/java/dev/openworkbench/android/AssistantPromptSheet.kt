@@ -29,7 +29,7 @@ internal object AssistantComposerPolicy {
 internal fun AssistantPromptSheet(onChoose: (String) -> Unit, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         LazyColumn(Modifier.fillMaxWidth().imePadding().testTag("assistant-prompt-list"), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
                 Text("选择灵感", style = MaterialTheme.typography.titleMedium)
                 Text("只填入当前草稿，不自动发送。已有文字会保留，灵感追加在后面。",
@@ -41,18 +41,17 @@ internal fun AssistantPromptSheet(onChoose: (String) -> Unit, onDismiss: () -> U
                 Triple("一起推进开发", "分析问题，制定可执行的下一步", "我想推进一个开发任务，请先帮我澄清目标、现状和下一步。"),
             ).forEach { (title, detail, prompt) ->
                 item {
-                    OutlinedCard(onClick = { onChoose(prompt); onDismiss() }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                        Row(Modifier.padding(14.dp)) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    OutlinedCard(onClick = { onChoose(prompt); onDismiss() }, modifier = Modifier.fillMaxWidth(), shape = UiDesign.shape) {
+                        Row(Modifier.padding(16.dp)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(title, style = MaterialTheme.typography.titleSmall)
                                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Icon(Icons.Outlined.NorthWest, "填入草稿，不发送", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
             }
-            item { TextButton(onDismiss, Modifier.fillMaxWidth()) { Text("收起灵感") } }
+            item { UiSecondaryButton(onDismiss, Modifier.fillMaxWidth()) { Text("收起灵感") } }
         }
     }
 }

@@ -55,7 +55,7 @@ internal fun ModelCatalogSelection(
                         }
                     }
                 }
-                Button(onImport, enabled = enabled && selected.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("添加选中模型") }
+                UiPrimaryButton(onImport, enabled = enabled && selected.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("添加选中模型") }
             }
             Text("添加仅更新编辑草稿；需再点保存渠道，不会自动切换当前对话或发送消息。新导入模型默认关闭工具和思考参数。", style = MaterialTheme.typography.bodySmall)
         }

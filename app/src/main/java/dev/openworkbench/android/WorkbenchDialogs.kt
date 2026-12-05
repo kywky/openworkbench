@@ -22,16 +22,16 @@ import java.util.UUID
 fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: WorkbenchDialog) {
     fun checked(action: () -> Unit) { try { action() } catch (error: Exception) { c.notify(WorkbenchController.friendly(error)) } }
     when (dialog) {
-        is WorkbenchDialog.Confirm -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text(dialog.title) }, text = { SelectionContainer { Text(dialog.detail, Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState())) } }, confirmButton = { Button({ c.confirm(dialog) }) { Text("确认这次操作") } }, dismissButton = { TextButton(c::closeDialog) { Text("取消") } })
+        is WorkbenchDialog.Confirm -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text(dialog.title) }, text = { SelectionContainer { Text(dialog.detail, Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState())) } }, confirmButton = { UiPrimaryButton({ c.confirm(dialog) }) { Text("确认这次操作") } }, dismissButton = { UiSecondaryButton(c::closeDialog) { Text("取消") } })
         is WorkbenchDialog.LocalCleanup -> {
             var options by remember { mutableStateOf(LocalCleanupOptions()) }
             FormDialog(c, "清理本机已结束记录", {
                 Text("只清理你勾选的已结束记录；运行中、未知、待授权内容保留。操作 ID 和远端结果证据不删除。", style = MaterialTheme.typography.bodySmall)
-                Row { Checkbox(options.clearFinishedTasks, { options = options.copy(clearFinishedTasks = it) }); Text("已结束任务条目", Modifier.padding(top = 12.dp)) }
-                Row { Checkbox(options.clearRuntimeResults, { options = options.copy(clearRuntimeResults = it) }); Text("已结束的本地运行结果", Modifier.padding(top = 12.dp)) }
-                Row { Checkbox(options.clearDeliveredDrafts, { options = options.copy(clearDeliveredDrafts = it) }); Text("已推送 / PR 草稿", Modifier.padding(top = 12.dp)) }
-                Row { Checkbox(options.archiveFinishedOperationPayloads, { options = options.copy(archiveFinishedOperationPayloads = it) }); Text("归档已结束操作的完整内容", Modifier.padding(top = 12.dp)) }
-                Row { Checkbox(options.clearClosedApprovals, { options = options.copy(clearClosedApprovals = it) }); Text("已关闭的审批记录", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(options.clearFinishedTasks, { options = options.copy(clearFinishedTasks = it) }); Text("已结束任务条目", Modifier.padding(top = 16.dp)) }
+                Row { Checkbox(options.clearRuntimeResults, { options = options.copy(clearRuntimeResults = it) }); Text("已结束的本地运行结果", Modifier.padding(top = 16.dp)) }
+                Row { Checkbox(options.clearDeliveredDrafts, { options = options.copy(clearDeliveredDrafts = it) }); Text("已推送 / PR 草稿", Modifier.padding(top = 16.dp)) }
+                Row { Checkbox(options.archiveFinishedOperationPayloads, { options = options.copy(archiveFinishedOperationPayloads = it) }); Text("归档已结束操作的完整内容", Modifier.padding(top = 16.dp)) }
+                Row { Checkbox(options.clearClosedApprovals, { options = options.copy(clearClosedApprovals = it) }); Text("已关闭的审批记录", Modifier.padding(top = 16.dp)) }
                 Text("下一步显示准确数量、预览指纹和序列化大小估计；确认前不改数据。清理本机不撤销 GitHub 操作或模型已收到的数据。", style = MaterialTheme.typography.bodySmall)
             }) { c.requestLocalCleanup(options) }
         }
@@ -42,14 +42,14 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                 query.isBlank() || it.repository.fullName.contains(query.trim(), ignoreCase = true)
             }
             AlertDialog(onDismissRequest = c::closeDialog, title = { Text("仓库上下文 · 可选") }, text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("不选仓库也可以聊天；以下仅为已加载缓存。选择私有仓库不等于授权把代码发给模型。", style = MaterialTheme.typography.bodySmall)
                     OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("查找已加载仓库") })
-                    LazyColumn(Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    LazyColumn(Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
                         if (repositories.isEmpty()) item { Text("暂无匹配的已加载仓库", style = MaterialTheme.typography.bodySmall) }
                         items(repositories, key = { it.repository.id }) { cached ->
                             OutlinedCard(onClick = { c.setContext(cached.repository) }, modifier = Modifier.fillMaxWidth()) {
-                                Column(Modifier.padding(12.dp)) {
+                                Column(Modifier.padding(16.dp)) {
                                     Text(cached.repository.fullName, style = MaterialTheme.typography.titleSmall)
                                     Text(if (cached.repository.isPrivate) "私有 · 首次分析需授权" else "公开", style = MaterialTheme.typography.bodySmall)
                                 }
@@ -57,7 +57,7 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                         }
                     }
                 }
-            }, confirmButton = { TextButton({ c.setContext(null) }) { Text("不选仓库") } }, dismissButton = { TextButton(c::closeDialog) { Text("取消") } })
+            }, confirmButton = { UiSecondaryButton({ c.setContext(null) }) { Text("不选仓库") } }, dismissButton = { UiSecondaryButton(c::closeDialog) { Text("取消") } })
         }
         is WorkbenchDialog.Fork -> {
             var name by remember(dialog) { mutableStateOf(dialog.repo.name) }
@@ -65,14 +65,14 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
             FormDialog(c, "Fork 到我的账号", {
                 Text("来源：${dialog.repo.fullName}\n目标账号：${state.account?.login ?: "未连接"}")
                 OutlinedTextField(name, { name = it }, label = { Text("仓库名称") }, singleLine = true)
-                Row { Checkbox(defaultOnly, { defaultOnly = it }); Text("只复制默认分支", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(defaultOnly, { defaultOnly = it }); Text("只复制默认分支", Modifier.padding(top = 16.dp)) }
                 Text("创建是异步的，确认目标仓库可用才提示完成。完成后留在原页。", style = MaterialTheme.typography.bodySmall)
             }) { checked { require(name.matches(Regex("[A-Za-z0-9._-]{1,100}")) && name !in setOf(".", "..")); c.createFork(dialog.repo, name, defaultOnly, dialog.epoch) } }
         }
         is WorkbenchDialog.Organize -> {
             val initial = state.stored.decorations[dialog.repo.id.toString()] ?: RepoDecoration()
             var group by remember(dialog) { mutableStateOf(initial.group) }; var note by remember(dialog) { mutableStateOf(initial.note) }; var pinned by remember(dialog) { mutableStateOf(initial.pinned) }
-            FormDialog(c, "本地整理", { Text(dialog.repo.fullName); OutlinedTextField(group, { group = it }, label = { Text("分组，可留空") }); OutlinedTextField(note, { note = it }, label = { Text("备注") }); Row { Checkbox(pinned, { pinned = it }); Text("置顶", Modifier.padding(top = 12.dp)) }; Text("不修改 GitHub 仓库数据。", style = MaterialTheme.typography.bodySmall) }) { c.organize(dialog.repo, group, note, pinned) }
+            FormDialog(c, "本地整理", { Text(dialog.repo.fullName); OutlinedTextField(group, { group = it }, label = { Text("分组，可留空") }); OutlinedTextField(note, { note = it }, label = { Text("备注") }); Row { Checkbox(pinned, { pinned = it }); Text("置顶", Modifier.padding(top = 16.dp)) }; Text("不修改 GitHub 仓库数据。", style = MaterialTheme.typography.bodySmall) }) { c.organize(dialog.repo, group, note, pinned) }
         }
         is WorkbenchDialog.BatchOrganize -> {
             var group by remember(dialog) { mutableStateOf("") }; var note by remember(dialog) { mutableStateOf("") }
@@ -80,12 +80,12 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
             var changePin by remember(dialog) { mutableStateOf(false) }; var pinned by remember(dialog) { mutableStateOf(false) }
             FormDialog(c, "整理 ${dialog.ids.size} 个已选仓库", {
                 Text("只更改勾选属性；其他属性与未选仓库保持不变，不调用 GitHub 写接口。", style = MaterialTheme.typography.bodySmall)
-                Row { Checkbox(changeGroup, { changeGroup = it }); Text("替换分组", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(changeGroup, { changeGroup = it }); Text("替换分组", Modifier.padding(top = 16.dp)) }
                 if (changeGroup) OutlinedTextField(group, { group = it }, label = { Text("分组，留空清空") })
-                Row { Checkbox(changeNote, { changeNote = it }); Text("替换备注", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(changeNote, { changeNote = it }); Text("替换备注", Modifier.padding(top = 16.dp)) }
                 if (changeNote) OutlinedTextField(note, { note = it }, label = { Text("统一备注") })
-                Row { Checkbox(changePin, { changePin = it }); Text("统一置顶设置", Modifier.padding(top = 12.dp)) }
-                if (changePin) Row { Checkbox(pinned, { pinned = it }); Text("置顶所选条目", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(changePin, { changePin = it }); Text("统一置顶设置", Modifier.padding(top = 16.dp)) }
+                if (changePin) Row { Checkbox(pinned, { pinned = it }); Text("置顶所选条目", Modifier.padding(top = 16.dp)) }
             }) { checked { c.batchOrganize(dialog.ids, if (changeGroup) group else null, if (changeNote) note else null, if (changePin) pinned else null) } }
         }
         is WorkbenchDialog.RepositorySettings -> {
@@ -113,7 +113,7 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                 Text("${dialog.repo.fullName}\n${dialog.file.path}\n原始读取分支：${dialog.branch}")
                 OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().height(230.dp), label = { Text("完整 UTF-8 内容") })
                 OutlinedTextField(title, { title = it }, label = { Text("提交说明") })
-                Row { Checkbox(create, { create = it; if (!it) branch = dialog.branch }); Text("交付时创建新分支", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(create, { create = it; if (!it) branch = dialog.branch }); Text("交付时创建新分支", Modifier.padding(top = 16.dp)) }
                 OutlinedTextField(branch, { branch = it }, label = { Text("工作分支") })
                 Text("这里只保存实际草稿，不提交、不推送、不声称测试通过。发布前还会核对文件和分支。", style = MaterialTheme.typography.bodySmall)
             }) { checked { require(title.isNotBlank()); c.saveManualDraft(dialog.repo, dialog.file, dialog.branch, text, branch, create, title, dialog.epoch) } }
@@ -148,8 +148,8 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                 OutlinedTextField(topic, { topic = it }, label = { Text("Topic，如 android") }, singleLine = true)
                 OutlinedTextField(license, { license = it }, label = { Text("许可证，如 mit") }, singleLine = true)
                 OutlinedTextField(date, { date = it }, label = { Text("最近推送不早于 YYYY-MM-DD") }, singleLine = true)
-                Row { Checkbox(forks, { forks = it }); Text("排除 Fork", Modifier.padding(top = 12.dp)) }
-                Row { Checkbox(archived, { archived = it }); Text("排除归档", Modifier.padding(top = 12.dp)) }
+                Row { Checkbox(forks, { forks = it }); Text("排除 Fork", Modifier.padding(top = 16.dp)) }
+                Row { Checkbox(archived, { archived = it }); Text("排除归档", Modifier.padding(top = 16.dp)) }
                 Text("排序", style = MaterialTheme.typography.labelMedium)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SearchSort.entries.forEach { value -> FilterChip(sort == value, { sort = value }, label = { Text(value.label) }) }
@@ -171,10 +171,10 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                 dialog.jobs.forEach { job ->
                     Text("${job.name} · ${job.status} / ${job.conclusion.orEmpty()}")
                     job.steps.forEach { step -> Text("${step.number}. ${step.name} · ${step.status} / ${step.conclusion.orEmpty()}", style = MaterialTheme.typography.bodySmall) }
-                    TextButton({ c.showJobLog(dialog.repo, job) }) { Text("读取原始日志") }
+                    UiSecondaryButton({ c.showJobLog(dialog.repo, job) }) { Text("读取原始日志") }
                 }
             }
-        }, confirmButton = { TextButton(c::closeDialog) { Text("关闭") } })
+        }, confirmButton = { UiSecondaryButton(c::closeDialog) { Text("关闭") } })
         is WorkbenchDialog.ActionLog -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text("${dialog.jobName} · 原始日志") }, text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (dialog.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -182,12 +182,12 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                 if (dialog.truncated) Text("GitHub 日志超过有界读取上限，以下不是完整远端日志。", style = MaterialTheme.typography.bodySmall)
                 dialog.text?.let { LogTextPager(it) }
             }
-        }, confirmButton = { TextButton(c::closeDialog) { Text("关闭") } })
-        is WorkbenchDialog.CommitDetail -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text("提交文件 Diff") }, text = { CommitDetailContent(dialog) }, confirmButton = { TextButton(c::closeDialog) { Text("关闭") } })
+        }, confirmButton = { UiSecondaryButton(c::closeDialog) { Text("关闭") } })
+        is WorkbenchDialog.CommitDetail -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text("提交文件 Diff") }, text = { CommitDetailContent(dialog) }, confirmButton = { UiSecondaryButton(c::closeDialog) { Text("关闭") } })
         is WorkbenchDialog.Comparison -> AlertDialog(onDismissRequest = c::closeDialog, title = { Text("上游差异 · 实际 GitHub 数据") }, text = {
             var patch by remember(dialog) { mutableStateOf<Pair<String, String>?>(null) }
             patch?.let { (title, text) -> RuntimeArtifactViewer(title, text) { patch = null } }
-            Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(dialog.repo.fullName)
                 if (dialog.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 dialog.error?.let { Text(it) }
@@ -199,11 +199,11 @@ fun WorkbenchDialogs(c: WorkbenchController, state: WorkbenchState, dialog: Work
                         Text("${file.status} ${file.filename} +${file.additions}/-${file.deletions}", style = MaterialTheme.typography.bodySmall)
                         val content = file.patch
                         if (content == null) Text("GitHub未提供此文件补丁。", style = MaterialTheme.typography.bodySmall)
-                        else TextButton({ patch = file.filename to content }) { Text("查看补丁") }
+                        else UiSecondaryButton({ patch = file.filename to content }) { Text("查看补丁") }
                     }
                 }
             }
-        }, confirmButton = { TextButton(c::closeDialog) { Text("关闭") } }, dismissButton = { TextButton({ c.closeDialog(); c.syncFork(dialog.repo) }) { Text("申请同步") } })
+        }, confirmButton = { UiSecondaryButton(c::closeDialog) { Text("关闭") } }, dismissButton = { UiSecondaryButton({ c.closeDialog(); c.syncFork(dialog.repo) }) { Text("申请同步") } })
     }
 }
 
@@ -216,7 +216,7 @@ private fun LogTextPager(text: String) {
         result.toList()
     }
     var page by remember(text) { mutableStateOf(0) }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton({ page-- }, enabled = page > 0) { Text("上一页") }; Text("${page + 1}/${pages.size}", Modifier.padding(top = 12.dp)); TextButton({ page++ }, enabled = page + 1 < pages.size) { Text("下一页") } }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { UiSecondaryButton({ page-- }, enabled = page > 0) { Text("上一页") }; Text("${page + 1}/${pages.size}", Modifier.padding(top = 16.dp)); UiSecondaryButton({ page++ }, enabled = page + 1 < pages.size) { Text("下一页") } }
     SelectionContainer { Text(pages[page], Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()), fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace) }
 }
 

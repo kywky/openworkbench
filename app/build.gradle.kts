@@ -11,8 +11,8 @@ android {
         applicationId = "dev.openworkbench.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "0.7.1-dev"
+        versionCode = 28
+        versionName = "0.8.0-dev"
         testInstrumentationRunner = "dev.openworkbench.android.WorkbenchTestRunner"
     }
     buildFeatures { compose = true }

@@ -28,18 +28,17 @@ internal fun WorkbenchFormSheet(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         BoxWithConstraints(Modifier.fillMaxSize().systemBarsPadding().imePadding(), contentAlignment = Alignment.Center) {
             Surface(Modifier.fillMaxWidth(0.94f).widthIn(max = 620.dp).heightIn(max = maxHeight * 0.92f),
-                shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                shape = UiDesign.shape, color = MaterialTheme.colorScheme.surface) {
                 Column {
-                    Text(title, Modifier.padding(horizontal = 16.dp, vertical = 14.dp), style = MaterialTheme.typography.titleMedium)
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), horizontalArrangement = Arrangement.End) {
-                        TextButton(onDismiss) { Text(dismissLabel) }
+                    Text(title, Modifier.padding(horizontal = 16.dp, vertical = 16.dp), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(UiDesign.medium))
+                    Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+                    Spacer(Modifier.height(UiDesign.medium))
+                    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.End) {
+                        UiSecondaryButton(onDismiss) { Text(dismissLabel) }
                         Spacer(Modifier.width(8.dp))
-                        Button(onConfirm, enabled = confirmEnabled) { Text(confirmLabel) }
+                        UiPrimaryButton(onConfirm, enabled = confirmEnabled) { Text(confirmLabel) }
                     }
                 }
             }

@@ -107,7 +107,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                         IconButton(c::back) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "返回", Modifier.size(22.dp)) }
                     }
                 },
-                title = { Text(pageTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold,
+                title = { Text(pageTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
                     maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
                     Icon(Icons.Outlined.Add, "新对话", Modifier.size(22.dp))
@@ -143,7 +143,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         bottomBar = {
             if (state.page !in setOf(AppPage.SETTINGS, AppPage.TASKS) && !keyboardVisible) Column(
                 Modifier.background(MaterialTheme.colorScheme.surface).navigationBarsPadding()) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 0.5.dp)
+                Spacer(Modifier.height(UiDesign.medium))
                 NavigationBar(modifier = Modifier.height(navigationHeight), windowInsets = WindowInsets(0, 0, 0, 0),
                     containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                     listOf(Triple(AppPage.DISCOVER, "发现", Icons.Outlined.Explore), Triple(AppPage.REPOSITORIES, "仓库", Icons.Outlined.Folder), Triple(AppPage.ASSISTANT, "助手", Icons.Outlined.AutoAwesome)).forEach { (page, title, icon) ->
@@ -169,8 +169,8 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 Surface(color = MaterialTheme.colorScheme.secondaryContainer) {
                     Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("Fork 已就绪", Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.labelLarge)
-                        TextButton({ c.openRepository(repo) }) { Text("打开") }
-                        TextButton({ c.setContext(repo) }) { Text("交给 Agent") }
+                        UiSecondaryButton({ c.openRepository(repo) }) { Text("打开") }
+                        UiSecondaryButton({ c.setContext(repo) }) { Text("交给 Agent") }
                         IconButton({ c.update { it.copy(forkResultId = null) } }) { Icon(Icons.Outlined.Close, "收起结果") }
                     }
                 }

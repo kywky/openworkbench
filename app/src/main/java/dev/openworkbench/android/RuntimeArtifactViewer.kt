@@ -19,13 +19,13 @@ fun RuntimeArtifactViewer(title: String, text: String, onDismiss: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("不可信的本地运行结果；查看不代表应用到仓库或批准后续操作。", style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton({ page-- }, enabled = page > 0) { Text("上一页") }
-                Text("${page + 1}/${pages.size}", Modifier.padding(top = 12.dp))
-                TextButton({ page++ }, enabled = page + 1 < pages.size) { Text("下一页") }
+                UiSecondaryButton({ page-- }, enabled = page > 0) { Text("上一页") }
+                Text("${page + 1}/${pages.size}", Modifier.padding(top = 16.dp))
+                UiSecondaryButton({ page++ }, enabled = page + 1 < pages.size) { Text("下一页") }
             }
             SelectionContainer { Text(pages[page], Modifier.heightIn(max = 400.dp).verticalScroll(rememberScrollState()), fontFamily = FontFamily.Monospace) }
         }
-    }, confirmButton = { TextButton(onDismiss) { Text("关闭") } })
+    }, confirmButton = { UiSecondaryButton(onDismiss) { Text("关闭") } })
 }
 
 object RuntimeTextPages {

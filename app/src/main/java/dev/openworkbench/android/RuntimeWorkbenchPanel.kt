@@ -40,15 +40,14 @@ internal fun RuntimeWorkbenchPanel(state: TasksUiState, callbacks: TasksCallback
     var timeout by remember { mutableStateOf(RuntimeTimeoutChoice.DEFAULT_MS) }
     var error by remember { mutableStateOf<String?>(null) }
     var viewing by remember { mutableStateOf<Pair<String, String>?>(null) }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant)) {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = UiDesign.shape) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("离线解释器", style = MaterialTheme.typography.titleMedium)
                 Text("仅浏览器 JavaScript / Python-WASM，非 Node、Shell 或 Android SDK。必须先核对设备能力，运行前另有确认。", style = MaterialTheme.typography.bodySmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(callbacks.onInspectRuntime, enabled = !state.loading) { Text("检查本机能力") }
-                    OutlinedButton(callbacks.onInstallPython, enabled = !state.loading) { Text("安装 Python 核心") }
+                    UiSecondaryButton(callbacks.onInspectRuntime, enabled = !state.loading) { Text("检查本机能力") }
+                    UiSecondaryButton(callbacks.onInstallPython, enabled = !state.loading) { Text("安装 Python 核心") }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     RuntimeLanguage.entries.forEach { value -> FilterChip(language == value, { language = value },
@@ -62,7 +61,7 @@ internal fun RuntimeWorkbenchPanel(state: TasksUiState, callbacks: TasksCallback
                     RuntimeTimeoutChoice.choices.forEach { value -> FilterChip(timeout == value, { timeout = value }, label = { Text("${value / 1000} 秒") }) }
                 }
                 error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-                Button(onClick = {
+                UiPrimaryButton(onClick = {
                     try {
                         val request = RuntimeFormPolicy.preview(language, code, files, timeout)
                         callbacks.onRunLocal(request.language, request.code, request.files, request.timeoutMs)
@@ -74,11 +73,11 @@ internal fun RuntimeWorkbenchPanel(state: TasksUiState, callbacks: TasksCallback
         Text("已保存的本机结果", style = MaterialTheme.typography.titleSmall)
         if (state.runtimeResults.isEmpty()) Text("暂无已保存结果，进入页面不会自动执行示例。", style = MaterialTheme.typography.bodySmall)
         state.runtimeResults.forEach { result ->
-            OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            OutlinedCard(Modifier.fillMaxWidth(), shape = UiDesign.shape) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("${result.id.takeLast(12)} · ${result.status}", style = MaterialTheme.typography.titleSmall)
                     Text("解释器返回不等于测试通过；没有 OS 退出码，虚拟变更未自动发布。", style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = {
+                    UiSecondaryButton(onClick = {
                         val text = buildString {
                             append("状态：${result.status}\n${result.message.orEmpty()}\n\nstdout:\n${result.stdout}\n\nstderr:\n${result.stderr}\n\n返回值:\n${result.result.orEmpty()}\n")
                             result.changedFiles.forEach { file -> append("\n${file.operation} ${file.path}\n${file.content.orEmpty()}\n") }

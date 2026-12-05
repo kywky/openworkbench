@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -71,18 +72,18 @@ fun WorkbenchController.showCommitDetails(repo: dev.openworkbench.core.github.Gi
 fun CommitDetailContent(dialog: WorkbenchDialog.CommitDetail) {
     var patchToView by remember(dialog) { mutableStateOf<String?>(null) }
 
-    Column(Modifier.fillMaxWidth().heightIn(max = 500.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().heightIn(max = 500.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(dialog.repo.fullName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text("提交 SHA：${dialog.sha}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
         if (dialog.loading) CircularProgressIndicator()
         dialog.error?.takeIf { it.isNotBlank() }?.let { error ->
             Surface(color = MaterialTheme.colorScheme.errorContainer) {
-                Text(error, Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+                Text(error, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
             }
         }
         dialog.value?.let { commit ->
             CommitSummary(commit)
-            HorizontalDivider()
+            Spacer(Modifier.height(UiDesign.medium))
             CommitFiles(commit.files) { patchToView = it }
         }
     }
@@ -99,7 +100,7 @@ fun CommitDetailContent(dialog: WorkbenchDialog.CommitDetail) {
 @Composable
 private fun CommitSummary(commit: GithubCommit) {
     val author = commit.commit.author
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(commit.commit.message.ifBlank { "（提交消息未提供）" }, style = MaterialTheme.typography.bodyLarge)
         Text("作者：${author?.name?.takeIf { it.isNotBlank() } ?: "（未提供）"}", style = MaterialTheme.typography.bodyMedium)
         author?.email?.takeIf { it.isNotBlank() }?.let { Text("邮箱：$it", style = MaterialTheme.typography.bodySmall) }
@@ -126,7 +127,7 @@ private fun CommitFiles(files: List<GithubChangedFile>, onViewPatch: (String) ->
     )
     LazyColumn(
         modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 390.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
     ) {
         itemsIndexed(files, key = { index, file -> "$index:${file.filename}" }) { _, file ->
             ChangedFileCard(file, onViewPatch)
@@ -138,10 +139,10 @@ private fun CommitFiles(files: List<GithubChangedFile>, onViewPatch: (String) ->
 private fun ChangedFileCard(file: GithubChangedFile, onViewPatch: (String) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = UiDesign.shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(file.filename, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(file.status, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
@@ -157,7 +158,7 @@ private fun ChangedFileCard(file: GithubChangedFile, onViewPatch: (String) -> Un
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                TextButton(
+                UiSecondaryButton(
                     onClick = { onViewPatch(patch) },
                     modifier = Modifier.align(Alignment.End),
                 ) { Text("查看完整补丁") }
