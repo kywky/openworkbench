@@ -1,7 +1,8 @@
 from pathlib import Path
+import os
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path('/sdcard/Download/DSH-Go/openworkbench-ui-proposals-20261204')
+OUT = Path(os.environ.get('OPENWORKBENCH_UI_OUTPUT', Path(__file__).resolve().parent / 'ui-proposals')).expanduser().resolve()
 assert str(OUT.resolve()) == str(OUT)
 if OUT.exists():
     expected={'A-石墨极简.png','B-暖白茶绿.png','C-深海靛蓝.png','UI方案对比.png'}

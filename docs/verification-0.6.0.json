@@ -3,7 +3,7 @@
   "versionCode": 24,
   "applicationId": "dev.openworkbench.android",
   "scope": "Local implementation/build and offline mock/pure-policy regression; not live provider or device acceptance",
-  "build": {"job": "bash-b522fd214e63488b", "exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "5m 53s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
+  "build": {"exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "5m 53s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
   "tests": {
     "core": {"tests": 262, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},
     "appUnit": {"tests": 160, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},

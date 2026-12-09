@@ -1,9 +1,10 @@
 'use strict';
 const fs = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { JSDOM, VirtualConsole } = require('./prototype-check/node_modules/jsdom');
-const html = fs.readFileSync('/root/workspace/github-android-prototype-v0.2.html', 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'github-android-prototype-v0.2.html'), 'utf8');
 const source = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(source);
 const results = [];
@@ -278,6 +279,6 @@ test('收起开发工具卡不会丢失聊天', f => {
   assert.match(f.d.querySelector('#chat-log').textContent, /保留这句话/);
 });
 const report = { scope: 'JavaScript syntax and jsdom DOM interaction checks; not browser visual, Android, GitHub, model, or runtime validation', passed: results.filter(r => r.passed).length, total: results.length, results };
-fs.writeFileSync('/root/workspace/prototype-check-v0.2-report.json', JSON.stringify(report, null, 2) + '\n');
+fs.writeFileSync(path.join(__dirname, 'prototype-check-v0.2-report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log('\n' + report.passed + '/' + report.total + ' passed. No real browser visual or Android validation performed.');
 if (report.passed !== report.total) process.exitCode = 1;

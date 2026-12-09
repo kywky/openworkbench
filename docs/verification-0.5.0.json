@@ -4,14 +4,11 @@
   "applicationId": "dev.openworkbench.android",
   "scope": "Local build and offline mock/pure-policy regression; not device or live-service acceptance",
   "verifiedDateLocal": "2026-12-03",
-  "timeZone": "Asia/Shanghai",
   "build": {
-    "finalJob": "bash-5cfe85f0500d4244",
     "exitCode": 0,
     "result": "BUILD SUCCESSFUL",
     "duration": "1m 8s",
     "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"],
-    "coreFreshRunJob": "bash-a5618a8bafb84545",
     "coreFreshRunNote": "Initial --rerun-tasks invocation completed core tests; overall exit 1 due to two app compilation errors. Core source remained unchanged. Final invocation reused these passing core results.",
     "appTestsFreshFinalRun": true,
     "earlierFailures": [

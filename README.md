@@ -61,11 +61,14 @@ sdk.dir=/your/android/sdk
 
 ```sh
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
-export GRADLE_USER_HOME=/root/workspace/.toolchains/gradle-user-home
-/root/workspace/.toolchains/gradle-8.11.1/bin/gradle \
-  -Pandroid.aapt2FromMavenOverride=/root/workspace/.toolchains/aapt2-compat/aapt2 \
+export OPENWORKBENCH_TOOLCHAINS="/path/to/toolchains"
+export GRADLE_USER_HOME="$OPENWORKBENCH_TOOLCHAINS/gradle-user-home"
+"$OPENWORKBENCH_TOOLCHAINS/gradle-8.11.1/bin/gradle" \
+  -Pandroid.aapt2FromMavenOverride="$OPENWORKBENCH_TOOLCHAINS/aapt2-compat/aapt2" \
   -PphoneProot=true :core:test :app:assembleDebug
 ```
+
+`/path/to/toolchains` 是示例路径，请替换为自己的工具链目录。构建工具准备脚本默认使用仓库内的 `.toolchains/`，也可通过 `OPENWORKBENCH_TOOLCHAINS` 指定已有目录。
 
 `aapt2` 启动器经 QEMU 调用官方 SDK 资源编译器；AGP 要求启动器路径以 `aapt2` 结尾。并非下载或使用来历不明的资源编译器。
 
@@ -76,6 +79,7 @@ export GRADLE_USER_HOME=/root/workspace/.toolchains/gradle-user-home
 ## 凭据与安全边界
 
 - GitHub Token 和模型 Key 只在 App 设置中填写，不应提交进 Git 仓库或发到聊天里。
+- 本地协作笔记可放在已忽略的 `.local-notes/`；公开文档只保留项目事实、验证结果和通用路径，不记录对话摘录、内部任务标识或个人目录。
 - 配置、凭据和私有对话使用 App 私有目录中的加密存储，系统自动备份禁用。
 - GitHub API 凭据不进入模型上下文；第三方模型服务的保留政策由服务商决定。
 - 工具授权绑定准确资源、分支、路径与操作字节，不凭模型文本授予权限。

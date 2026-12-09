@@ -3,7 +3,7 @@
   "versionCode": 23,
   "applicationId": "dev.openworkbench.android",
   "scope": "Assistant-only layout update; local unit regression and APK build, not device acceptance",
-  "build": {"job": "bash-1deaa8a9abc34083", "exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "4m 5s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
+  "build": {"exitCode": 0, "result": "BUILD SUCCESSFUL", "duration": "4m 5s", "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]},
   "tests": {
     "core": {"tests": 232, "failures": 0, "errors": 0, "skipped": 0, "freshRun": false, "note": "Unchanged core source/results from the preceding 0.5.0 verification reused"},
     "appUnit": {"tests": 147, "failures": 0, "errors": 0, "skipped": 0, "freshRun": true},

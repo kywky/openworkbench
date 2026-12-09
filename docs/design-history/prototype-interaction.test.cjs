@@ -1,9 +1,10 @@
 'use strict';
 const fs = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { JSDOM, VirtualConsole } = require('./prototype-check/node_modules/jsdom');
-const html = fs.readFileSync('/root/workspace/github-android-prototype-v0.1.html', 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'github-android-prototype-v0.1.html'), 'utf8');
 const source = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(source);
 const results = [];
@@ -211,6 +212,6 @@ test('离线网络边界与外部资源禁用', f => {
   assert.ok(!/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage)\b/.test(source));
 });
 const report = { scope: 'JavaScript syntax and jsdom DOM interaction checks; not browser visual, Android, GitHub, model, or runtime validation', passed: results.filter(r => r.passed).length, total: results.length, results };
-fs.writeFileSync('/root/workspace/prototype-check-report.json', JSON.stringify(report, null, 2) + '\n');
+fs.writeFileSync(path.join(__dirname, 'prototype-check-report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log('\n' + report.passed + '/' + report.total + ' passed. No real browser visual or Android validation performed.');
 if (report.passed !== report.total) process.exitCode = 1;

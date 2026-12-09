@@ -1,10 +1,10 @@
 {
   "scope": "Observed real Android WebView timeout and subsequent runtime recovery; not complete sandbox certification",
   "device": {"api": 33, "webView": "com.google.android.webview 103.0.5060.129"},
-  "infiniteLoop": {"code": "while (true) {}", "idSuffix": "d67fa14bffdb", "observedStatus": "TIMED_OUT", "message": "Runtime wall timeout exceeded", "changedFiles": 0},
-  "subsequentRun": {"code": "console.log('after-timeout', 6 * 7)", "idSuffix": "8f7b015e72de", "observedStatus": "SUCCESS", "stdout": "after-timeout 42", "changedFiles": 0},
+  "infiniteLoop": {"code": "while (true) {}", "observedStatus": "TIMED_OUT", "message": "Runtime wall timeout exceeded", "changedFiles": 0},
+  "subsequentRun": {"code": "console.log('after-timeout', 6 * 7)", "observedStatus": "SUCCESS", "stdout": "after-timeout 42", "changedFiles": 0},
   "elapsedMeasured": false,
   "terminationMechanismIndependentlyObserved": false,
-  "approval": "User completed native confirmations through phone handoff",
+  "approval": "Native run confirmations completed",
   "stillUnverified": ["Manual cancel during running task", "Background process interruption", "Actual authenticated GitHub/model integration", "Full network/persistent-storage denial on real provider"]
 }
