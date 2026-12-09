@@ -162,15 +162,14 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()) {
                     // Sidebar is the only category switcher; the header labels the current section.
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
-                        Text("设置", style = MaterialTheme.typography.headlineLarge)
-                        Text("连接、服务与隐私，清楚分组。", style = MaterialTheme.typography.bodySmall,
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        Text(section.label, style = MaterialTheme.typography.headlineMedium)
+                        Text("连接、服务与隐私，按类别整理。", style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(24.dp)) }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiDesign.xSmall)) {
-                                Text(section.label, style = MaterialTheme.typography.titleSmall)
                                 Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
@@ -211,7 +210,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                             }
                         } else LazyColumn(
                             Modifier.weight(1f).fillMaxWidth(),
-                            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 24.dp),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
                         ) {
                             if (state.saving) item {
@@ -449,7 +448,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                 SettingsSection.ABOUT -> {
                                     item {
                                         SettingsSection("外观", Icons.Outlined.Palette) {
-                                            SettingsDescription("日间和夜间使用统一中性色。只改变本App外观，不修改系统主题、连接配置或密钥。")
+                                            SettingsDescription("Android 12 及以上跟随系统壁纸配色，旧版本保留日夜主题。仅改变 App 外观，不修改连接配置或密钥。")
                                             AppThemeMode.entries.forEach { mode ->
                                                 Surface(onClick = { if (!state.saving) preferences = preferences.copy(themeMode = mode) },
                                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !state.saving,

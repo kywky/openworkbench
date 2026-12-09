@@ -150,6 +150,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 AssistChip(
                     onClick = callbacks.onContextPicker,
+                    modifier = Modifier.weight(1f),
                     leadingIcon = { Icon(if (repo.isPrivate) Icons.Outlined.Lock else Icons.Outlined.FolderOpen, null, Modifier.size(16.dp)) },
                     label = { Text(repo.fullName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 )
@@ -186,7 +187,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
         }
         Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.shape,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            color = MaterialTheme.colorScheme.surface) {
+            color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (!state.modelConfigured) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("未配置模型", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
@@ -219,7 +220,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                         leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary) },
                         trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(14.dp)) },
                         border = null,
-                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surface),
                         label = { Text(selectedModel?.let { "${it.name.ifBlank { it.id }} · ${selectedChannel?.name.orEmpty()}" }
                             ?: if (state.selection == null) "选择模型" else "原模型不可用，请重选",
                             maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium) },
@@ -240,7 +241,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                     IconButton(callbacks.onOpenTasks) { Icon(Icons.Outlined.TaskAlt, "任务与草稿", Modifier.size(20.dp)) }
                     Spacer(Modifier.weight(1f))
                     if (state.running) {
-                        FilledTonalIconButton(onClick = callbacks.onStopReply, shape = UiDesign.shape) { Icon(Icons.Outlined.Stop, "停止本轮回复") }
+                        FilledTonalIconButton(onClick = callbacks.onStopReply, modifier = Modifier.size(48.dp), shape = UiDesign.buttonShape) { Icon(Icons.Outlined.Stop, "停止本轮回复") }
                     } else {
                         FilledIconButton(
                             onClick = {
@@ -251,7 +252,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                                 }
                             },
                             enabled = state.sendAllowed && !state.running && composer.isNotBlank(),
-                            shape = UiDesign.shape,
+                            modifier = Modifier.size(48.dp), shape = UiDesign.buttonShape,
                         ) { Icon(Icons.Outlined.Send, "发送") }
                     }
                 }

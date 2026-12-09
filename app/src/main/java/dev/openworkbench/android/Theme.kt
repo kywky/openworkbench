@@ -1,17 +1,20 @@
 package dev.openworkbench.android
 
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Mist-white / cobalt. Only visual tokens change; account, model and execution state are untouched.
+// Stable day/night fallback for devices without Material You dynamic colors.
 internal val WorkbenchLightColors = lightColorScheme(
     primary = Color(0xFF315BE8), onPrimary = Color.White,
     primaryContainer = Color(0xFFECF1FF), onPrimaryContainer = Color(0xFF315BE8),
@@ -24,7 +27,7 @@ internal val WorkbenchLightColors = lightColorScheme(
     surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF0F3F8),
     surfaceContainer = Color(0xFFF0F3F8), surfaceContainerHigh = Color(0xFFE7ECF4),
     surfaceContainerHighest = Color(0xFFDFE5EF), surfaceVariant = Color(0xFFF0F3F8),
-    onSurfaceVariant = Color(0xFF647184), outline = Color(0xFF647184), outlineVariant = Color(0xFFE7EBF1),
+    onSurfaceVariant = Color(0xFF5D6A7D), outline = Color(0xFF647184), outlineVariant = Color(0xFFE7EBF1),
     error = Color(0xFFAD3D40), onError = Color.White,
     errorContainer = Color(0xFFFFEEEE), onErrorContainer = Color(0xFF8C2D32),
     inverseSurface = Color(0xFF182230), inverseOnSurface = Color(0xFFFAFBFD), inversePrimary = Color(0xFF8DA9FF),
@@ -60,10 +63,16 @@ internal val WorkbenchTypography = Typography(
 )
 
 @Composable
-@Suppress("UNUSED_PARAMETER")
-fun OpenWorkbenchTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = false,
+fun OpenWorkbenchTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = true,
     mode: AppThemeMode = AppThemeMode.SYSTEM, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (mode.isDark(darkTheme)) WorkbenchDarkColors else WorkbenchLightColors,
+    val context = LocalContext.current
+    val useDarkTheme = mode.isDark(darkTheme)
+    val colors = remember(context, useDarkTheme, dynamicColor) {
+        if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (useDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        } else if (useDarkTheme) WorkbenchDarkColors else WorkbenchLightColors
+    }
+    MaterialTheme(colorScheme = colors,
         typography = WorkbenchTypography,
         shapes = Shapes(extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(10.dp),
             medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp), extraLarge = RoundedCornerShape(20.dp)), content = content)

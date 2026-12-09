@@ -99,7 +99,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 AppPage.TASKS -> "任务与草稿"
             }
             TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
                 navigationIcon = {
                     if (state.page == AppPage.ASSISTANT) {
                         IconButton({ showConversationHistory = true }) { Icon(Icons.Outlined.History, "对话历史", Modifier.size(22.dp)) }
@@ -109,9 +109,9 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 },
                 title = {
                     val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
-                    Text(if (brandHeader) "OPENWORKBENCH" else pageTitle,
-                        style = if (brandHeader) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleLarge,
-                        color = if (brandHeader) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onBackground,
+                    Text(if (brandHeader) "开源工作台" else pageTitle,
+                        style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }, actions = {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
@@ -155,7 +155,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     listOf(Triple(AppPage.DISCOVER, "发现", Icons.Outlined.Explore), Triple(AppPage.REPOSITORIES, "仓库", Icons.Outlined.Folder), Triple(AppPage.ASSISTANT, "助手", Icons.Outlined.AutoAwesome)).forEach { (page, title, icon) ->
                         val selected = state.page == page || (state.page == AppPage.DETAIL && state.backPage == page)
                         NavigationBarItem(selected = selected, onClick = { c.navigate(page) },
-                            icon = { Icon(icon, title, Modifier.size(23.dp)) },
+                            icon = { Icon(icon, null, Modifier.size(23.dp)) },
                             label = { Text(title, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary))
@@ -165,7 +165,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
+        Column(Modifier.fillMaxSize().padding(padding).imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (!state.ready) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
                 Text(state.storageError ?: "正在读取本机加密数据…", Modifier.padding(16.dp))
@@ -181,7 +181,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     }
                 }
             } }
-            val content = Modifier.weight(1f).fillMaxWidth()
+            val content = Modifier.weight(1f).widthIn(max = UiDesign.contentMaxWidth).fillMaxWidth()
             when (state.page) {
                 AppPage.DISCOVER -> DiscoveryScreen(state.discovery.copy(items = state.discovery.items.map { it.copy(busy = busy(it.repository)) }), DiscoveryCallbacks(c::setQuery, c::setFilters, c::setChannel, c::search, c::deepSearch, { c.refreshDiscovery(search = false) }, c::loadMoreDiscovery, cards, onFilters = { c.showDialog(WorkbenchDialog.SearchFilters) }), content)
                 AppPage.REPOSITORIES -> MyRepositoriesScreen(state.library.copy(items = state.library.items.map { it.copy(busy = busy(it.repository)) }), MyRepositoriesCallbacks(c::setCollection, c::setLibraryQuery, c::setGroup, c::setPinnedOnly, c::setNotesOnly, { c.refreshLibrary() }, { c.refreshLibrary(more = true) }, { c.showDialog(WorkbenchDialog.Organize(it.repository)) }, c::pin, cards, onSelectionModeChange = c::selectionMode, onSelectionChange = c::selectForBatch, onBatchOrganize = { ids -> c.showDialog(WorkbenchDialog.BatchOrganize(ids.toSet())) }), content)

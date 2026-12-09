@@ -203,11 +203,11 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
                 Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("发现好项目", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                    Text("少一点信息噪音，多一点值得开始的事。", style = MaterialTheme.typography.bodySmall,
+                    Text("发现好项目", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("搜索工具、浏览项目，找到下一步要做的事。", style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -292,11 +292,11 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
                 Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("我的仓库", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                    Text("你正在构建的东西，都在这里。", style = MaterialTheme.typography.bodySmall,
+                    Text("我的仓库", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("查看并整理自有、Fork 和 Star 仓库。", style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -405,7 +405,7 @@ fun RepositoryDetailScreen(state: RepositoryDetailUiState, callbacks: Repository
         edgePadding = 12.dp, divider = {}, containerColor = MaterialTheme.colorScheme.background) {
         RepositoryDetailTab.entries.forEach { tab -> Tab(state.selectedTab == tab, { callbacks.onTabChange(tab) }, text = { Text(tab.label, maxLines = 1) }) }
     }
-    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
         item {
             repo?.let {
                 Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
@@ -566,9 +566,9 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
         card.decoration.pinned.takeIf { it }?.let { "已置顶" },
         card.decoration.note.takeIf { it.isNotBlank() }?.let { it },
     ).joinToString(" · ")
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
-        border = if (showDismiss) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        colors = CardDefaults.cardColors(containerColor = if (showDismiss) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface)) {
+    Card(Modifier.fillMaxWidth(), shape = UiDesign.shape,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = if (showDismiss) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -577,7 +577,7 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                         Icon(if (repo.fork) Icons.Outlined.CallSplit else Icons.Outlined.FolderOpen, null,
-                            Modifier.padding(10.dp).size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                            Modifier.padding(10.dp).size(20.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(repo.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,

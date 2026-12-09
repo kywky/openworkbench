@@ -1,6 +1,6 @@
 package dev.openworkbench.android
 
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -35,10 +35,23 @@ class AppThemeModeTest {
         assertEquals(before.state.preferences.model, after.state.preferences.model)
         assertEquals(AppThemeMode.DARK, after.state.preferences.themeMode)
     }
-    @Test fun chosenDayAndNightPalettesStayNeutral() {
-        assertEquals(Color(0xFFFAFAFA), WorkbenchLightColors.background)
-        assertEquals(Color(0xFF171717), WorkbenchLightColors.primary)
-        assertEquals(Color(0xFF101010), WorkbenchDarkColors.background)
-        assertEquals(Color(0xFFF5F5F5), WorkbenchDarkColors.primary)
+    @Test fun fallbackThemesKeepTextReadableAcrossSurfaceRoles() {
+        assertTrue(WorkbenchLightColors.background.luminance() > WorkbenchDarkColors.background.luminance())
+        for (colors in listOf(WorkbenchLightColors, WorkbenchDarkColors)) {
+            val pairs = listOf(
+                colors.onBackground to colors.background,
+                colors.onSurface to colors.surface,
+                colors.onSurfaceVariant to colors.surfaceContainerLow,
+                colors.onPrimary to colors.primary,
+                colors.onPrimaryContainer to colors.primaryContainer,
+                colors.onErrorContainer to colors.errorContainer,
+            )
+            for ((foreground, background) in pairs) {
+                val first = foreground.luminance()
+                val second = background.luminance()
+                val contrast = (maxOf(first, second) + 0.05f) / (minOf(first, second) + 0.05f)
+                assertTrue(contrast >= 4.5f, "Fallback text contrast is $contrast, expected at least 4.5")
+            }
+        }
     }
 }
