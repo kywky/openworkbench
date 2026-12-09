@@ -2,7 +2,6 @@
   "version": "0.7.1-dev",
   "versionCode": 27,
   "build": {
-    "job": "bash-84d104d36e5a483b",
     "result": "BUILD SUCCESSFUL",
     "exitCode": 0,
     "duration": "3m 49s"

@@ -10,7 +10,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-TOOLS = Path('/root/workspace/.toolchains').resolve()
+TOOLS = Path(os.environ.get('OPENWORKBENCH_TOOLCHAINS', Path(__file__).resolve().parent / '.toolchains')).expanduser().resolve()
 TOOLS.mkdir(parents=True, exist_ok=True)
 GRADLE_VERSION = '8.11.1'
 REPOSITORY_URL = 'https://dl.google.com/android/repository/repository2-1.xml'

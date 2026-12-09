@@ -4,13 +4,9 @@
   "applicationId": "dev.openworkbench.android",
   "scope": "Full app UI implementation and offline build/regression, not device or live-service acceptance",
   "build": {
-    "finalJob": "bash-651895dc3f5e4535",
     "exitCode": 0,
     "result": "BUILD SUCCESSFUL",
-    "reportedElapsedDuration": "10h 21m 12s",
-    "elapsedIncludesSessionPause": true,
     "tasks": [":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:assembleDebugAndroidTest"],
-    "intermediateJob": "bash-e9b795eb32b84656",
     "intermediateNote": "Initial full build passed; long-form deep-search and commit details were subsequently refined, so the initial APK hash is not the final deliverable.",
     "verificationCorrection": "aapt2 outputs minSdkVersion rather than sdkVersion; a metadata assertion was corrected after reading actual badging. APK SDK values are 26/35."
   },

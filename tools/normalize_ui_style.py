@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-ROOT=Path('/root/workspace/openworkbench')
+ROOT=Path(__file__).resolve().parents[1]
 FILES=['MainActivity.kt','SettingsScreens.kt','AssistantPanels.kt','WorkbenchDialogs.kt','WorkbenchFormSheet.kt','DeepSearchReview.kt','ModelCatalogSelection.kt','AgentScreens.kt','RuntimeWorkbenchPanel.kt','CompactFailureCard.kt','AssistantPromptSheet.kt','RuntimeArtifactViewer.kt','RepositoryScreens.kt','CommitDetails.kt']
 
 def closing(s, start):
