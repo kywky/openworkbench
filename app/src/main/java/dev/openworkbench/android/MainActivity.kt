@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.toArgb
@@ -26,6 +27,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -109,10 +111,13 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 },
                 title = {
                     val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
-                    Text(if (brandHeader) "开源工作台" else pageTitle,
-                        style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (brandHeader) Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(28.dp))
+                        Text(if (brandHeader) "开源工作台" else pageTitle,
+                            style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }, actions = {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
                     Icon(Icons.Outlined.Add, "新对话", Modifier.size(22.dp))

@@ -19,6 +19,7 @@ internal object UiDesign {
     val cardGap = small + xSmall
     val radius = 16.dp
     val shape = RoundedCornerShape(radius)
+    val composerShape = RoundedCornerShape(24.dp)
     val buttonShape = RoundedCornerShape(12.dp)
     val buttonPadding = PaddingValues(horizontal = medium, vertical = small)
 }

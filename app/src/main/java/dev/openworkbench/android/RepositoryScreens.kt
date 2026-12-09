@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -213,9 +214,14 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.weight(1f), singleLine = true,
-                            placeholder = { Text("关键词、语言或 Topic") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                        OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.fillMaxWidth(), singleLine = true,
+                            placeholder = { Text("关键词、语言或 Topic") },
+                            trailingIcon = {
+                                FilledIconButton(onClick = callbacks.onSearch, enabled = !state.load.loading,
+                                    modifier = Modifier.padding(end = 4.dp).size(48.dp), shape = UiDesign.buttonShape) {
+                                    Icon(Icons.Outlined.Search, "按当前关键词搜索", Modifier.size(20.dp))
+                                }
+                            },
                             shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
                             colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -223,10 +229,6 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
                                 focusedBorderColor = MaterialTheme.colorScheme.primary),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(onSearch = { if (!state.load.loading) callbacks.onSearch() }))
-                        FilledIconButton(onClick = callbacks.onSearch, enabled = !state.load.loading, modifier = Modifier.size(48.dp), shape = UiDesign.shape) {
-                            Icon(Icons.Outlined.Search, "按当前关键词搜索", Modifier.size(20.dp))
-                        }
-                    }
                     ChipRow {
                         UiSecondaryButton(callbacks.onFilters, modifier = Modifier.heightIn(min = 48.dp)) {
                             Icon(Icons.Outlined.Tune, DiscoveryFilterSummary.label(state.filters), Modifier.size(17.dp))
@@ -239,9 +241,12 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
                 }
             }
             item {
-                ChipRow {
-                    DiscoveryChannel.entries.forEach { channel -> FilterChip(selected = state.channel == channel,
-                        onClick = { callbacks.onChannelChange(channel) }, modifier = Modifier.heightIn(min = 48.dp), label = { Text(channel.label) }) }
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    DiscoveryChannel.entries.forEachIndexed { index, channel ->
+                        SegmentedButton(selected = state.channel == channel, onClick = { callbacks.onChannelChange(channel) },
+                            shape = SegmentedButtonDefaults.itemShape(index, DiscoveryChannel.entries.size),
+                            modifier = Modifier.heightIn(min = 48.dp), icon = {}, label = { Text(channel.label) })
+                    }
                 }
             }
             val activeFilters = DiscoveryFilterSummary.summary(state.filters)
@@ -303,16 +308,17 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
             item {
                 OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.fillMaxWidth(), singleLine = true,
                     placeholder = { Text("搜索仓库、描述或备注…") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
-                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+                    shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
                     colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                         focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                         unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
                         focusedBorderColor = MaterialTheme.colorScheme.primary))
             }
             item {
-                ChipRow { RepositoryCollection.entries.forEach { collection ->
-                    FilterChip(state.collection == collection, { callbacks.onCollectionChange(collection) },
-                        modifier = Modifier.heightIn(min = 48.dp), label = { Text(collection.label) })
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) { RepositoryCollection.entries.forEachIndexed { index, collection ->
+                    SegmentedButton(state.collection == collection, { callbacks.onCollectionChange(collection) },
+                        shape = SegmentedButtonDefaults.itemShape(index, RepositoryCollection.entries.size),
+                        modifier = Modifier.heightIn(min = 48.dp), icon = {}, label = { Text(collection.label) })
                 } }
             }
             item {
@@ -610,8 +616,6 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
                     Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (repo.topics.isNotEmpty()) ChipRow {
                     repo.topics.take(3).forEach { topic ->
                         Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
@@ -624,8 +628,14 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (card.reason.isNotBlank()) Text(card.reason, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(meta, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
-            if (showDismiss) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }

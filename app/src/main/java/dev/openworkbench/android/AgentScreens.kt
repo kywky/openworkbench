@@ -1,6 +1,7 @@
 package dev.openworkbench.android
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -17,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -160,14 +162,16 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             if (state.loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             state.error?.takeIf(String::isNotBlank)?.let { error -> item { AgentNotice("读取失败", error, warning = true) } }
             if (state.messages.isEmpty() && !state.loading) item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("从一个问题开始", style = MaterialTheme.typography.titleMedium)
+                    Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(64.dp))
+                    Spacer(Modifier.height(8.dp))
+                    Text("从一个问题开始", style = MaterialTheme.typography.headlineSmall)
                     Text("直接输入想法，或点输入区的「灵感」选择开场。",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -185,7 +189,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             }
             state.streamingText?.let { partial -> item(key = "streaming") { StreamingAssistantCard(partial) } }
         }
-        Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.shape,
+        Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.composerShape,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -199,17 +203,6 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                     Text(if (awaitingConfirmation) "处理确认或停止本轮" else "本轮处理中 · 可停止后继续",
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
-                TextField(
-                    composer, { composers[conversationId] = it },
-                    Modifier.fillMaxWidth().heightIn(max = composerHeightLimit).testTag("assistant-composer"),
-                    minLines = AssistantComposerPolicy.MIN_LINES, maxLines = AssistantComposerPolicy.MAX_LINES,
-                    textStyle = MaterialTheme.typography.bodyMedium,
-                    placeholder = { Text("描述想法，或问一个问题…", style = MaterialTheme.typography.bodyMedium) },
-                    shape = UiDesign.shape,
-                    colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
-                )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AssistChip(
                         onClick = { showModelPicker = true },
@@ -230,6 +223,17 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                         AgentReasoningControl(selection, selectedModel, callbacks.onSelectModel)
                     }
                 }
+                TextField(
+                    composer, { composers[conversationId] = it },
+                    Modifier.fillMaxWidth().heightIn(max = composerHeightLimit).testTag("assistant-composer"),
+                    minLines = AssistantComposerPolicy.MIN_LINES, maxLines = AssistantComposerPolicy.MAX_LINES,
+                    textStyle = MaterialTheme.typography.bodyMedium,
+                    placeholder = { Text("描述想法，或问一个问题…", style = MaterialTheme.typography.bodyMedium) },
+                    shape = UiDesign.shape,
+                    colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
+                )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     UiSecondaryButton(onClick = { showPrompts = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                         Icon(Icons.Outlined.Lightbulb, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
