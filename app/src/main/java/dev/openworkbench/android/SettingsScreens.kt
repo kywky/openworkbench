@@ -234,7 +234,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                             Surface(
                                                 Modifier.fillMaxWidth(),
                                                 shape = UiDesign.shape,
-                                                color = if (state.account != null) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+                                                color = MaterialTheme.colorScheme.surfaceContainerLow,
                                             ) {
                                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Text(
@@ -448,7 +448,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                 SettingsSection.ABOUT -> {
                                     item {
                                         SettingsSection("外观", Icons.Outlined.Palette) {
-                                            SettingsDescription("Android 12 及以上跟随系统壁纸配色，旧版本保留日夜主题。仅改变 App 外观，不修改连接配置或密钥。")
+                                            SettingsDescription("暖纸与墨色保持稳定，Android 12 及以上的按钮和选中状态跟随系统壁纸配色。旧版本使用苔绿强调色，日夜模式仍可切换。")
                                             AppThemeMode.entries.forEach { mode ->
                                                 Surface(onClick = { if (!state.saving) preferences = preferences.copy(themeMode = mode) },
                                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !state.saving,

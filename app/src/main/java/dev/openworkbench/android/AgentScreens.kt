@@ -1,13 +1,13 @@
 package dev.openworkbench.android
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -18,7 +18,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -137,7 +136,9 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
     }
     BoxWithConstraints(modifier.fillMaxSize()) {
     // Leave conversation space on compact/landscape screens. Excess input scrolls inside the field.
-    val composerHeightLimit = (maxHeight * 0.45f).coerceIn(96.dp, 240.dp)
+    val composerHeightLimit = (maxHeight * 0.35f).coerceIn(64.dp, 240.dp)
+    val composerPanelHeightLimit = (maxHeight - (if (showHeader) 56.dp else 0.dp) -
+        (if (state.contextRepository != null) 56.dp else 0.dp) - 16.dp).coerceAtLeast(0.dp)
     Column(Modifier.fillMaxSize()) {
         if (showHeader) Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { showHistory = true }) { Icon(Icons.Outlined.History, "对话历史") }
@@ -169,8 +170,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             state.error?.takeIf(String::isNotBlank)?.let { error -> item { AgentNotice("读取失败", error, warning = true) } }
             if (state.messages.isEmpty() && !state.loading) item {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(64.dp))
-                    Spacer(Modifier.height(8.dp))
+                    PaperEmblem()
                     Text("从一个问题开始", style = MaterialTheme.typography.headlineSmall)
                     Text("直接输入想法，或点输入区的「灵感」选择开场。",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -189,51 +189,57 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
             }
             state.streamingText?.let { partial -> item(key = "streaming") { StreamingAssistantCard(partial) } }
         }
-        Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp), shape = UiDesign.composerShape,
+        Surface(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).heightIn(max = composerPanelHeightLimit), shape = UiDesign.composerShape,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (!state.modelConfigured) Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("未配置模型", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                    UiSecondaryButton(callbacks.onOpenSettings) { Text("去设置") }
-                }
-                state.sendPolicyMessage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error) }
-                if (state.running) {
-                    val awaitingConfirmation = state.pendingActions.any { it.status.lowercase() in setOf("pending", "awaiting_approval") }
-                    Text(if (awaitingConfirmation) "处理确认或停止本轮" else "本轮处理中 · 可停止后继续",
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                }
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AssistChip(
-                        onClick = { showModelPicker = true },
-                        modifier = Modifier.weight(1f).semantics {
-                            contentDescription = selectedModel?.let { "选择模型：${it.name.ifBlank { it.id }}，渠道：${selectedChannel?.name.orEmpty()}" }
-                                ?: "选择模型"
-                        },
-                        leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary) },
-                        trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(14.dp)) },
-                        border = null,
-                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surface),
-                        label = { Text(selectedModel?.let { "${it.name.ifBlank { it.id }} · ${selectedChannel?.name.orEmpty()}" }
-                            ?: if (state.selection == null) "选择模型" else "原模型不可用，请重选",
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium) },
-                    )
-                    val selection = state.selection
-                    if (selection != null && selectedModel != null && selectedModel.reasoningMode != ReasoningMode.NONE) {
-                        AgentReasoningControl(selection, selectedModel, callbacks.onSelectModel)
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (!state.modelConfigured) Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("未配置模型", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                        UiSecondaryButton(callbacks.onOpenSettings) { Text("去设置") }
                     }
+                    state.sendPolicyMessage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error) }
+                    if (state.running) {
+                        val awaitingConfirmation = state.pendingActions.any { it.status.lowercase() in setOf("pending", "awaiting_approval") }
+                        Text(if (awaitingConfirmation) "处理确认或停止本轮" else "本轮处理中 · 可停止后继续",
+                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AssistChip(
+                            onClick = { showModelPicker = true },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                                contentDescription = selectedModel?.let { "选择模型：${it.name.ifBlank { it.id }}，渠道：${selectedChannel?.name.orEmpty()}" }
+                                    ?: "选择模型"
+                            },
+                            leadingIcon = { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary) },
+                            trailingIcon = { Icon(Icons.Outlined.ExpandMore, null, Modifier.size(14.dp)) },
+                            border = null,
+                            colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surface),
+                            label = { Text(selectedModel?.let { "${it.name.ifBlank { it.id }} · ${selectedChannel?.name.orEmpty()}" }
+                                ?: if (state.selection == null) "选择模型" else "原模型不可用，请重选",
+                                maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium) },
+                        )
+                        val selection = state.selection
+                        if (selection != null && selectedModel != null && selectedModel.reasoningMode != ReasoningMode.NONE) {
+                            AgentReasoningControl(selection, selectedModel, callbacks.onSelectModel)
+                        }
+                    }
+                    TextField(
+                        composer, { composers[conversationId] = it },
+                        Modifier.fillMaxWidth().heightIn(max = composerHeightLimit).testTag("assistant-composer"),
+                        minLines = AssistantComposerPolicy.MIN_LINES, maxLines = AssistantComposerPolicy.MAX_LINES,
+                        textStyle = MaterialTheme.typography.bodyMedium,
+                        placeholder = { Text("描述想法，或问一个问题…", style = MaterialTheme.typography.bodyMedium) },
+                        shape = UiDesign.shape,
+                        colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
+                    )
+                    Text(if (state.running) "停止不撤回已发送内容或已发生的操作" else "消息将发送至所选渠道的模型服务",
+                        Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
-                TextField(
-                    composer, { composers[conversationId] = it },
-                    Modifier.fillMaxWidth().heightIn(max = composerHeightLimit).testTag("assistant-composer"),
-                    minLines = AssistantComposerPolicy.MIN_LINES, maxLines = AssistantComposerPolicy.MAX_LINES,
-                    textStyle = MaterialTheme.typography.bodyMedium,
-                    placeholder = { Text("描述想法，或问一个问题…", style = MaterialTheme.typography.bodyMedium) },
-                    shape = UiDesign.shape,
-                    colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent, disabledIndicatorColor = Color.Transparent),
-                )
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     UiSecondaryButton(onClick = { showPrompts = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                         Icon(Icons.Outlined.Lightbulb, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
@@ -260,9 +266,7 @@ private fun AssistantScreenContent(state: AgentUiState, callbacks: AgentCallback
                         ) { Icon(Icons.Outlined.Send, "发送") }
                     }
                 }
-                Text(if (state.running) "停止不撤回已发送内容或已发生的操作" else "消息将发送至所选渠道的模型服务",
-                    Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+
             }
         }
     }
@@ -441,7 +445,7 @@ private fun ChatMessageCard(message: ChatLine, onOpenHttps: (String) -> Unit, on
     when (role) {
         "user" -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.surfaceContainer,
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.widthIn(max = 300.dp),

@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.toArgb
@@ -101,7 +100,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 AppPage.TASKS -> "任务与草稿"
             }
             TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                 navigationIcon = {
                     if (state.page == AppPage.ASSISTANT) {
                         IconButton({ showConversationHistory = true }) { Icon(Icons.Outlined.History, "对话历史", Modifier.size(22.dp)) }
@@ -112,7 +111,8 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 title = {
                     val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (brandHeader) Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(28.dp))
+                        if (brandHeader) Icon(painterResource(R.drawable.ic_brand_k), null, Modifier.size(28.dp),
+                            tint = MaterialTheme.colorScheme.onSurface)
                         Text(if (brandHeader) "开源工作台" else pageTitle,
                             style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -122,7 +122,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
                     Icon(Icons.Outlined.Add, "新对话", Modifier.size(22.dp))
                 }
-                if (state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.DETAIL)) {
+                if (state.page == AppPage.DETAIL) {
                     IconButton({ when (state.page) {
                         AppPage.REPOSITORIES -> c.refreshLibrary()
                         AppPage.DETAIL -> c.loadDetailTab()
@@ -138,6 +138,12 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     BadgedBox(badge = { if (state.longKeys.isNotEmpty()) Badge(containerColor = MaterialTheme.colorScheme.primary) }) { Icon(Icons.Outlined.MoreVert, "更多操作", Modifier.size(22.dp)) }
                 }
                     DropdownMenu(menu, { menu = false }) {
+                        if (state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES)) {
+                            DropdownMenuItem(text = { Text("刷新当前页面") }, onClick = {
+                                menu = false
+                                if (state.page == AppPage.REPOSITORIES) c.refreshLibrary() else c.refreshDiscovery(search = false)
+                            })
+                        }
                         DropdownMenuItem(text = { Text("任务与草稿") }, onClick = { menu = false; c.navigate(AppPage.TASKS) })
                         DropdownMenuItem(text = { Text("清理已结束记录（本机）") }, onClick = { menu = false; c.showDialog(WorkbenchDialog.LocalCleanup) })
                         state.detail.repository?.takeIf { state.page == AppPage.DETAIL && it.fork }?.let { repo ->
@@ -153,7 +159,6 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         bottomBar = {
             if (state.page !in setOf(AppPage.SETTINGS, AppPage.TASKS) && !keyboardVisible) Column(
                 Modifier.background(MaterialTheme.colorScheme.surface).navigationBarsPadding()) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(Modifier.height(UiDesign.xSmall))
                 NavigationBar(modifier = Modifier.height(navigationHeight), windowInsets = WindowInsets(0, 0, 0, 0),
                     containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {

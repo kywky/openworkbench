@@ -3,8 +3,12 @@ package dev.openworkbench.android
 import android.app.Application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -59,11 +63,51 @@ class WorkbenchUiTest {
             }
         }
 
-        compose.onNodeWithText("开源灵感，从这里开始").assertIsDisplayed()
+        compose.onNodeWithText("发现好项目").assertIsDisplayed()
         assertEvents(calls)
         scrollContentTo("Agent 深搜")
         compose.onNodeWithText("Agent 深搜").assertIsDisplayed().assertIsEnabled().performClick()
         assertEvents(calls, "deep-search")
+    }
+
+    @Test
+    fun compactDiscoverySearchFiltersAndChannelOnlyDispatchExplicitIntents() {
+        val calls = RecordedCallbacks()
+        compose.setContent {
+            OpenWorkbenchTheme(dynamicColor = false) {
+                Box(Modifier.requiredWidth(320.dp).fillMaxHeight()) {
+                    DiscoveryScreen(DiscoveryUiState(), discoveryCallbacks(calls))
+                }
+            }
+        }
+        assertEvents(calls)
+        compose.onNodeWithContentDescription("按当前关键词搜索").assertIsDisplayed().performClick()
+        assertEvents(calls, "search")
+        compose.onNodeWithText("值得开发的项目").assertIsDisplayed().performClick()
+        assertEvents(calls, "search", "channel")
+        compose.onNodeWithContentDescription(DiscoveryFilterSummary.label(dev.openworkbench.core.discovery.SearchFilters()))
+            .assertIsDisplayed().performClick()
+        assertEvents(calls, "search", "channel", "filters")
+    }
+
+    @Test
+    fun compactLargeFontComposerKeepsSendAndStopActionsVisible() {
+        val calls = RecordedCallbacks()
+        val state = androidx.compose.runtime.mutableStateOf(AgentUiState(modelConfigured = true))
+        compose.setContent {
+            val density = LocalDensity.current.density
+            CompositionLocalProvider(LocalDensity provides Density(density, fontScale = 2f)) {
+                OpenWorkbenchTheme(dynamicColor = false) {
+                    Box(Modifier.requiredWidth(320.dp).height(280.dp)) {
+                        AgentScreen(state.value, agentCallbacks(calls))
+                    }
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("发送").assertIsDisplayed().assertIsNotEnabled()
+        compose.runOnIdle { state.value = state.value.copy(running = true) }
+        compose.onNodeWithContentDescription("停止本轮回复").assertIsDisplayed().assertIsEnabled()
+        assertEvents(calls)
     }
 
     @Test
