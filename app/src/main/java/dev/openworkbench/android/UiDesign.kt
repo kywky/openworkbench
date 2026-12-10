@@ -4,13 +4,24 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
@@ -29,12 +40,20 @@ internal object UiDesign {
     val buttonPadding = PaddingValues(horizontal = medium, vertical = small)
 }
 
+/** Small brand accents do not replace readable paper/ink or semantic status colors. */
+@Composable
+internal fun signatureColors(): List<Color> = if (MaterialTheme.colorScheme.background.luminance() < 0.2f) {
+    listOf(Color(0xFF7FD7DE), Color(0xFFBEA5EF))
+} else {
+    listOf(Color(0xFF398C92), Color(0xFF7160A4))
+}
+
 @Composable
 internal fun PaperHeading(title: String, subtitle: String, trailing: (@Composable () -> Unit)? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        val ink = MaterialTheme.colorScheme.onSurfaceVariant
-        Canvas(Modifier.width(28.dp).height(4.dp)) {
-            drawLine(ink, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), strokeWidth = 1.dp.toPx())
+        val accent = Brush.horizontalGradient(signatureColors())
+        Canvas(Modifier.width(36.dp).height(4.dp)) {
+            drawLine(accent, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), strokeWidth = 2.dp.toPx())
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -47,8 +66,16 @@ internal fun PaperHeading(title: String, subtitle: String, trailing: (@Composabl
 
 @Composable
 internal fun PaperTabs(labels: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit) {
+    val accent = Brush.horizontalGradient(signatureColors())
     @Suppress("DEPRECATION")
     TabRow(selectedTabIndex = selectedIndex, containerColor = Color.Transparent,
+        indicator = { positions ->
+            positions.getOrNull(selectedIndex)?.let { position ->
+                Box(Modifier.tabIndicatorOffset(position)
+                    .padding(horizontal = ((position.width - 40.dp) / 2).coerceAtLeast(0.dp))
+                    .height(3.dp).background(accent, RoundedCornerShape(3.dp)))
+            }
+        },
         divider = { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }) {
         labels.forEachIndexed { index, label ->
             Tab(selected = index == selectedIndex, onClick = { onSelect(index) }, modifier = Modifier.heightIn(min = 48.dp),
@@ -61,18 +88,26 @@ internal fun PaperTabs(labels: List<String>, selectedIndex: Int, onSelect: (Int)
 
 @Composable
 internal fun PaperEmblem(modifier: Modifier = Modifier) {
-    val ink = MaterialTheme.colorScheme.onSurface
-    val line = MaterialTheme.colorScheme.outline
-    Box(modifier.size(64.dp), contentAlignment = Alignment.Center) {
+    var appeared by remember { mutableStateOf(false) }
+    val entrance by animateFloatAsState(if (appeared) 1f else 0f,
+        animationSpec = tween(360, easing = FastOutSlowInEasing), label = "K emblem entrance")
+    LaunchedEffect(Unit) { appeared = true }
+    val colors = signatureColors()
+    val glow = Brush.radialGradient(listOf(colors.first().copy(alpha = 0.18f), Color.Transparent))
+    val orbit = Brush.sweepGradient(colors)
+    Box(modifier.size(80.dp).graphicsLayer {
+        alpha = entrance
+        scaleX = 0.92f + 0.08f * entrance
+        scaleY = scaleX
+    }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val inset = 4.dp.toPx()
-            val fold = 16.dp.toPx()
-            drawLine(line, Offset(inset, fold), Offset(inset, size.height - inset), 1.dp.toPx())
-            drawLine(line, Offset(inset, size.height - inset), Offset(size.width - fold, size.height - inset), 1.dp.toPx())
-            drawLine(line, Offset(size.width - fold, inset), Offset(size.width - inset, fold), 1.dp.toPx())
-            drawLine(line, Offset(size.width - inset, fold), Offset(size.width - inset, size.height - fold), 1.dp.toPx())
+            drawCircle(glow)
+            val inset = 5.dp.toPx()
+            val bounds = Size(size.width - inset * 2, size.height - inset * 2)
+            drawArc(orbit, -60f + 24f * entrance, 64f, false, Offset(inset, inset), bounds, style = Stroke(1.5.dp.toPx()))
+            drawArc(orbit, 120f + 24f * entrance, 32f, false, Offset(inset, inset), bounds, style = Stroke(1.dp.toPx()))
         }
-        Icon(painterResource(R.drawable.ic_brand_k), null, Modifier.size(48.dp), tint = ink)
+        Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(56.dp))
     }
 }
 

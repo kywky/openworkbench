@@ -161,18 +161,29 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()) {
-                    // Sidebar is the only category switcher; the header labels the current section.
+                    // Category selection is a labelled header action; drawer state remains local.
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Text(section.label, style = MaterialTheme.typography.headlineMedium)
-                        Text("连接、服务与隐私，按类别整理。", style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(12.dp))
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(24.dp)) }
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiDesign.xSmall)) {
-                                Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("设置", style = MaterialTheme.typography.headlineMedium)
+                            Surface(onClick = { scope.launch { drawerState.open() } },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("settings-category-selector")
+                                    .semantics { contentDescription = "选择设置类别" },
+                                shape = RoundedCornerShape(24.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                                Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(section.icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(section.label, style = MaterialTheme.typography.labelLarge)
+                                    Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                                }
                             }
                         }
+                        Spacer(Modifier.height(8.dp))
+                        Text("连接、服务与隐私，按类别整理。", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     key(section) {
                         if (section == SettingsSection.MODEL) {

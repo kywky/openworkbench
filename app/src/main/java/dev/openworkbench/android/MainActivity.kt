@@ -8,9 +8,13 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -111,8 +115,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 title = {
                     val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (brandHeader) Icon(painterResource(R.drawable.ic_brand_k), null, Modifier.size(28.dp),
-                            tint = MaterialTheme.colorScheme.onSurface)
+                        if (brandHeader) Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(28.dp))
                         Text(if (brandHeader) "开源工作台" else pageTitle,
                             style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -164,8 +167,12 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                     listOf(Triple(AppPage.DISCOVER, "发现", Icons.Outlined.Explore), Triple(AppPage.REPOSITORIES, "仓库", Icons.Outlined.Folder), Triple(AppPage.ASSISTANT, "助手", Icons.Outlined.AutoAwesome)).forEach { (page, title, icon) ->
                         val selected = state.page == page || (state.page == AppPage.DETAIL && state.backPage == page)
+                        val iconScale by animateFloatAsState(if (selected) 1.1f else 1f,
+                            animationSpec = tween(180), label = "Navigation icon scale")
                         NavigationBarItem(selected = selected, onClick = { c.navigate(page) },
-                            icon = { Icon(icon, null, Modifier.size(23.dp)) },
+                            icon = { Icon(icon, null, Modifier.size(23.dp).graphicsLayer {
+                                scaleX = iconScale; scaleY = iconScale
+                            }) },
                             label = { Text(title, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary))

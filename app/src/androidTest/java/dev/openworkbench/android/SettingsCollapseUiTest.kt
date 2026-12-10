@@ -3,6 +3,7 @@ package dev.openworkbench.android
 import android.app.Application
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.openworkbench.core.github.GithubUser
@@ -44,16 +45,17 @@ class SettingsCollapseUiTest {
         compose.runOnIdle { assertEquals(0, changed) }
     }
 
-    @Test fun settingsMenuAndDrawerOpenOnLeftSide() {
+    @Test fun labelledHeaderSelectorOpensDrawerWithoutChangingConfiguration() {
         compose.setContent { OpenWorkbenchTheme(false) { SettingsScreen(SettingsUiState(), callbacks()) } }
         val root = compose.onNodeWithTag("settings-left-drawer").fetchSemanticsNode().boundsInRoot
         val menu = compose.onNodeWithContentDescription("选择设置类别")
-        val before = menu.fetchSemanticsNode().boundsInRoot
-        org.junit.Assert.assertTrue(before.center.x < root.center.x)
+        compose.onNodeWithTag("settings-category-selector").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithText("设置").assertIsDisplayed()
         menu.performClick()
         val item = compose.onNodeWithTag("settings-drawer:GITHUB").fetchSemanticsNode().boundsInRoot
         org.junit.Assert.assertTrue(item.left < root.center.x)
         compose.onNodeWithTag("settings-drawer:GITHUB").performClick()
+        compose.onNodeWithTag("settings-category-selector").assert(hasText(SettingsSection.GITHUB.label))
         compose.onNodeWithText("尚未连接 GitHub").assertIsDisplayed()
     }
 

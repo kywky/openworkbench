@@ -1,0 +1,122 @@
+{
+  "version": "0.8.5-dev",
+  "versionCode": 33,
+  "scope": "Labelled settings category selector and finite signature animations; existing paper palette and business logic unchanged",
+  "build": {
+    "development": "BUILD SUCCESSFUL",
+    "uiPreview": "BUILD SUCCESSFUL",
+    "androidTest": "BUILD SUCCESSFUL",
+    "workers": 1,
+    "requestedMaxHeapMiB": 768,
+    "normalBuildLogReportedMaxHeapMiB": 512
+  },
+  "toolchain": {
+    "jdk": "17.0.21.1",
+    "gradle": "8.11.1",
+    "compileSdk": 36,
+    "buildTools": "35.0.0"
+  },
+  "junit": {
+    "app": {
+      "tests": 181,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "instrumentation": {
+    "testsCompiled": 23,
+    "executed": false,
+    "apkBytes": 1104782,
+    "sha256": "2e290efc80490f5f2577d4482a43c0b6c922264aed4fb061c448a2e959125b19"
+  },
+  "developmentApk": {
+    "file": "openworkbench-0.8.5-dev.apk",
+    "bytes": 19510429,
+    "sha256": "8205123f7ba4bf7b987b5b25f05add10ff8b28a0248ec441ac9a949690b1777c",
+    "applicationId": "dev.openworkbench.android",
+    "versionCode": 33,
+    "versionName": "0.8.5-dev",
+    "label": "开源工作台·开发版",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "v2Verified": true,
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "runtimeAssetsMatchSource": true,
+    "adaptiveAndMonochromeIconResourcesIncluded": true
+  },
+  "previewApk": {
+    "file": "openworkbench-0.8.5-ui-preview.apk",
+    "bytes": 19510441,
+    "sha256": "b8962f7bf0abaa4ae2d63f00f0f84d29ff759c81be63dd6738147d1628ae7cba",
+    "applicationId": "dev.openworkbench.android.preview",
+    "versionCode": 33,
+    "versionName": "0.8.5-dev-preview",
+    "label": "开源工作台·UI预览",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "v2Verified": true,
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "runtimeAssetsMatchSource": true,
+    "adaptiveAndMonochromeIconResourcesIncluded": true,
+    "dexByteIdenticalToTestedDevelopmentBuild": true
+  },
+  "appearance": {
+    "dynamicColorMinApi": 31,
+    "monochromeIconMinApi": 33,
+    "adaptiveIconMinApi": 26,
+    "composerRadiusDp": 24,
+    "pageHorizontalPaddingDp": 16,
+    "newUiRuntimeDependencies": 0,
+    "paperBackgroundLight": "#F5F1E8",
+    "paperBackgroundDark": "#1D211E",
+    "bodyTextSp": 16,
+    "bodyLineHeightSp": 26,
+    "auxiliaryTextSp": 13,
+    "textContrastThreshold": 4.5,
+    "wallpaperAccentsPairedContentPreserved": true,
+    "compactComposerFixedActionRow": true,
+    "settingsCategorySelector": "labelled header chip opening existing drawer",
+    "standaloneSettingsHamburgerRemoved": true
+  },
+  "preservation": {
+    "coreSourceFilesByteUnchanged": 24,
+    "protectedAppSourceFilesByteUnchanged": [
+      "EncryptedStore.kt",
+      "AppData.kt",
+      "AgentBridge.kt",
+      "WorkbenchController.kt",
+      "AssistantController.kt",
+      "NativeOperations.kt",
+      "RuntimeExecution.kt",
+      "ModelClientFactory.kt",
+      "ModelRequestCredentialGuard.kt"
+    ],
+    "paperThemeSourceByteUnchanged": true
+  },
+  "secretScan": {
+    "tool": "gitleaks 8.30.1",
+    "scope": "new and modified UI files",
+    "findings": 0
+  },
+  "launcherIconPreserved": true,
+  "designPreviews": {
+    "type": "illustrative layout mockups; not device screenshots",
+    "sampleDataIncludedInApplication": false,
+    "motionGifIsApplicationRecording": false
+  },
+  "deviceVisualReviewPerformed": false,
+  "knownLimitations": [
+    "Device review is needed for dynamic palettes, keyboard and large font layouts",
+    "The preview uses an independent app identifier; updating the original app requires the original signing certificate"
+  ],
+  "motion": {
+    "emblemEntranceMs": 360,
+    "navigationIconScaleMs": 180,
+    "selectedNavigationIconScale": 1.1,
+    "tabIndicator": "native Material animated offset with 40dp gradient underline",
+    "infiniteAnimations": false,
+    "deviceMotionReviewPerformed": false,
+    "animationLabelsAndCategorySelectorIncludedInApkDex": true
+  }
+}
