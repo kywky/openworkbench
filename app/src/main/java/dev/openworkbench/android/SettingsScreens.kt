@@ -161,19 +161,29 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.fillMaxHeight().widthIn(max = 760.dp).fillMaxWidth()) {
-                    // Sidebar is the only category switcher; the header labels the current section.
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
-                        Text("设置", style = MaterialTheme.typography.headlineLarge)
-                        Text("连接、服务与隐私，清楚分组。", style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(12.dp))
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            IconButton({ scope.launch { drawerState.open() } }) { Icon(Icons.Outlined.Menu, "选择设置类别", Modifier.size(24.dp)) }
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(UiDesign.xSmall)) {
-                                Text(section.label, style = MaterialTheme.typography.titleSmall)
-                                Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Category selection is a labelled header action; drawer state remains local.
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("设置", style = MaterialTheme.typography.headlineMedium)
+                            Surface(onClick = { scope.launch { drawerState.open() } },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("settings-category-selector")
+                                    .semantics { contentDescription = "选择设置类别" },
+                                shape = RoundedCornerShape(24.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                                Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(section.icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(section.label, style = MaterialTheme.typography.labelLarge)
+                                    Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                                }
                             }
                         }
+                        Spacer(Modifier.height(8.dp))
+                        Text("连接、服务与隐私，按类别整理。", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("分区单独保存", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     key(section) {
                         if (section == SettingsSection.MODEL) {
@@ -211,7 +221,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                             }
                         } else LazyColumn(
                             Modifier.weight(1f).fillMaxWidth(),
-                            contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 24.dp),
+                            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap),
                         ) {
                             if (state.saving) item {
@@ -235,7 +245,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                             Surface(
                                                 Modifier.fillMaxWidth(),
                                                 shape = UiDesign.shape,
-                                                color = if (state.account != null) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+                                                color = MaterialTheme.colorScheme.surfaceContainerLow,
                                             ) {
                                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Text(
@@ -449,7 +459,7 @@ fun SettingsScreen(state: SettingsUiState, callbacks: SettingsCallbacks, modifie
                                 SettingsSection.ABOUT -> {
                                     item {
                                         SettingsSection("外观", Icons.Outlined.Palette) {
-                                            SettingsDescription("日间和夜间使用统一中性色。只改变本App外观，不修改系统主题、连接配置或密钥。")
+                                            SettingsDescription("暖纸与墨色保持稳定，Android 12 及以上的按钮和选中状态跟随系统壁纸配色。旧版本使用苔绿强调色，日夜模式仍可切换。")
                                             AppThemeMode.entries.forEach { mode ->
                                                 Surface(onClick = { if (!state.saving) preferences = preferences.copy(themeMode = mode) },
                                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !state.saving,

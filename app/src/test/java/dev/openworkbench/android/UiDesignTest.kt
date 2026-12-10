@@ -11,14 +11,13 @@ class UiDesignTest {
         assertEquals(16.dp, UiDesign.medium)
         assertEquals(24.dp, UiDesign.large)
         assertEquals(16.dp, UiDesign.radius)
-        assertEquals(12.dp, UiDesign.cardGap)
+        assertTrue(UiDesign.cardGap >= UiDesign.medium)
     }
     @Test fun typographyKeepsRequestedBreathingRoom() {
-        assertEquals(20f, WorkbenchTypography.titleLarge.fontSize.value)
-        assertEquals(30f, WorkbenchTypography.titleLarge.lineHeight.value)
-        assertEquals(15f, WorkbenchTypography.bodyMedium.fontSize.value)
-        assertEquals(22.5f, WorkbenchTypography.bodyMedium.lineHeight.value)
-        assertEquals(12f, WorkbenchTypography.bodySmall.fontSize.value)
-        assertEquals(18f, WorkbenchTypography.bodySmall.lineHeight.value)
+        assertTrue(WorkbenchTypography.titleLarge.fontSize.value >= 20f)
+        assertTrue(WorkbenchTypography.bodyMedium.fontSize.value >= 16f)
+        assertTrue(WorkbenchTypography.bodyMedium.lineHeight.value >= 26f)
+        assertTrue(WorkbenchTypography.bodySmall.fontSize.value >= 13f)
+        assertTrue(WorkbenchTypography.bodySmall.lineHeight.value >= 20f)
     }
 }

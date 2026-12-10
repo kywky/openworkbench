@@ -1,0 +1,93 @@
+{
+  "version": "0.8.2-dev",
+  "versionCode": 30,
+  "scope": "Material You theme and UI layout; no application business logic changes",
+  "build": {
+    "result": "BUILD SUCCESSFUL",
+    "workers": 1,
+    "requestedMaxHeapMiB": 768,
+    "requestedMaxMetaspaceMiB": 384,
+    "coreResultsFromEarlierPassingAttempt": true
+  },
+  "toolchain": {
+    "jdk": "17.0.21.1",
+    "gradle": "8.11.1",
+    "compileSdk": 36,
+    "buildTools": "35.0.0"
+  },
+  "junit": {
+    "core": {
+      "tests": 274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "instrumentation": {
+    "testsCompiled": 21,
+    "executed": false,
+    "apkBytes": 1041184,
+    "sha256": "7b1b79500fb3b6c672c10b3e5aca43f422be12493fee33b0d7b24a14fcc37143"
+  },
+  "developmentApk": {
+    "file": "openworkbench-0.8.2-dev.apk",
+    "bytes": 19484389,
+    "sha256": "f495bfc2b536b20753d33d69a5b65bd9ad1c9366b1f1f2b37a963cf1347d67de",
+    "applicationId": "dev.openworkbench.android",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "runtimeAssetsMatchSource": true
+  },
+  "previewApk": {
+    "file": "openworkbench-0.8.2-ui-preview.apk",
+    "bytes": 19484409,
+    "sha256": "ac16717e23de49a9306ed943e938d43f82f2475221eba1d64870697c6f5f1c47",
+    "applicationId": "dev.openworkbench.android.preview",
+    "versionName": "0.8.2-dev-preview",
+    "label": "开源工作台·UI预览",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "v2Verified": true,
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "dexByteIdenticalToTestedDevelopmentBuild": true,
+    "runtimeAssetsMatchSource": true
+  },
+  "appearance": {
+    "dynamicColorMinApi": 31,
+    "legacyLightDarkFallback": true,
+    "explicitDayNightModesPreserved": true,
+    "primaryContentMaxWidthDp": 840,
+    "pageHorizontalPaddingDp": 16,
+    "visibleButtonMinimumHeightDp": 48,
+    "fallbackTextContrastThreshold": 4.5,
+    "dynamicPaletteCallsVerifiedInApkDex": true,
+    "newUiRuntimeDependencies": 0
+  },
+  "preservation": {
+    "coreSourceFilesByteUnchanged": 25,
+    "protectedAppSourceFilesByteUnchanged": [
+      "EncryptedStore.kt",
+      "AppData.kt",
+      "AgentBridge.kt",
+      "WorkbenchController.kt",
+      "AssistantController.kt",
+      "NativeOperations.kt",
+      "RuntimeExecution.kt",
+      "ModelClientFactory.kt",
+      "ModelRequestCredentialGuard.kt"
+    ],
+    "runtimeAssetsMatchSource": true
+  },
+  "deviceVisualReviewPerformed": false,
+  "knownLimitations": [
+    "Dynamic palette appearance, keyboard and large-font layouts require device review",
+    "Development signing certificate differs from historical development APKs; UI preview installs independently"
+  ]
+}

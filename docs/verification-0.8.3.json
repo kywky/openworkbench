@@ -1,0 +1,101 @@
+{
+  "version": "0.8.3-dev",
+  "versionCode": 31,
+  "scope": "Material You UI layout and geometric K launcher icon; business logic and existing theme unchanged",
+  "build": {
+    "development": "BUILD SUCCESSFUL",
+    "uiPreview": "BUILD SUCCESSFUL",
+    "androidTest": "BUILD SUCCESSFUL",
+    "workers": 1,
+    "requestedMaxHeapMiB": 768,
+    "logReportedMaxHeapMiB": 512
+  },
+  "toolchain": {
+    "jdk": "17.0.21.1",
+    "gradle": "8.11.1",
+    "compileSdk": 36,
+    "buildTools": "35.0.0"
+  },
+  "junit": {
+    "app": {
+      "tests": 180,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "instrumentation": {
+    "testsCompiled": 21,
+    "executed": false,
+    "apkBytes": 1041184,
+    "sha256": "7b1b79500fb3b6c672c10b3e5aca43f422be12493fee33b0d7b24a14fcc37143"
+  },
+  "developmentApk": {
+    "file": "openworkbench-0.8.3-dev.apk",
+    "bytes": 19493332,
+    "sha256": "4dee8a38c1f4f6bd5f0f36c34a75bc9b497c1f9b6c64d57721621ca481974df5",
+    "applicationId": "dev.openworkbench.android",
+    "versionCode": 31,
+    "versionName": "0.8.3-dev",
+    "label": "开源工作台·开发版",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "v2Verified": true,
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "runtimeAssetsMatchSource": true,
+    "adaptiveAndMonochromeIconResourcesIncluded": true
+  },
+  "previewApk": {
+    "file": "openworkbench-0.8.3-ui-preview.apk",
+    "bytes": 19493464,
+    "sha256": "37f4dc8777eab77a40e0b8ad6f886c3e36603ec8d2806e61d4ee93f876f798c2",
+    "applicationId": "dev.openworkbench.android.preview",
+    "versionCode": 31,
+    "versionName": "0.8.3-dev-preview",
+    "label": "开源工作台·UI预览",
+    "certificateSha256": "7936dd09005c4e079b30f136f35e31ff94ba97bcc6901725ca266115815d514e",
+    "v2Verified": true,
+    "zipIntegrity": true,
+    "dexFiles": 13,
+    "runtimeAssetsMatchSource": true,
+    "adaptiveAndMonochromeIconResourcesIncluded": true,
+    "dexByteIdenticalToTestedDevelopmentBuild": true
+  },
+  "appearance": {
+    "dynamicColorMinApi": 31,
+    "monochromeIconMinApi": 33,
+    "adaptiveIconMinApi": 26,
+    "composerRadiusDp": 24,
+    "pageHorizontalPaddingDp": 16,
+    "newUiRuntimeDependencies": 0
+  },
+  "preservation": {
+    "coreSourceFilesByteUnchanged": 24,
+    "protectedAppSourceFilesByteUnchanged": [
+      "EncryptedStore.kt",
+      "AppData.kt",
+      "AgentBridge.kt",
+      "WorkbenchController.kt",
+      "AssistantController.kt",
+      "NativeOperations.kt",
+      "RuntimeExecution.kt",
+      "ModelClientFactory.kt",
+      "ModelRequestCredentialGuard.kt",
+      "Theme.kt"
+    ]
+  },
+  "secretScan": {
+    "tool": "gitleaks 8.30.1",
+    "scope": "new and modified UI files",
+    "findings": 0
+  },
+  "designPreviews": {
+    "type": "illustrative layout mockups; not device screenshots",
+    "sampleDataIncludedInApplication": false
+  },
+  "deviceVisualReviewPerformed": false,
+  "knownLimitations": [
+    "Device review is needed for dynamic palettes, keyboard and large font layouts",
+    "The preview uses an independent app identifier; updating the original app requires the original signing certificate"
+  ]
+}

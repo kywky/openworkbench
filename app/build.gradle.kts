@@ -4,6 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+val uiPreviewBuild = providers.gradleProperty("uiPreview").orNull == "true"
 android {
     namespace = "dev.openworkbench.android"
     compileSdk = 36
@@ -11,8 +12,8 @@ android {
         applicationId = "dev.openworkbench.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 29
-        versionName = "0.8.1-dev"
+        versionCode = 33
+        versionName = "0.8.5-dev"
         testInstrumentationRunner = "dev.openworkbench.android.WorkbenchTestRunner"
     }
     buildFeatures { compose = true }
@@ -21,6 +22,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildTypes {
+        debug {
+            manifestPlaceholders["workbenchDebugLabel"] = if (uiPreviewBuild) "开源工作台·UI预览" else "开源工作台·开发版"
+            if (uiPreviewBuild) {
+                applicationIdSuffix = ".preview"
+                versionNameSuffix = "-preview"
+            }
+        }
         release { isMinifyEnabled = false }
     }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -203,45 +204,44 @@ fun DiscoveryScreen(state: DiscoveryUiState, callbacks: DiscoveryCallbacks, modi
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
-                Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("发现好项目", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                    Text("少一点信息噪音，多一点值得开始的事。", style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.weight(1f), singleLine = true,
-                            placeholder = { Text("关键词、语言或 Topic") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
-                            shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
-                            colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                focusedBorderColor = MaterialTheme.colorScheme.primary),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                            keyboardActions = KeyboardActions(onSearch = { if (!state.load.loading) callbacks.onSearch() }))
-                        FilledIconButton(onClick = callbacks.onSearch, enabled = !state.load.loading, modifier = Modifier.size(48.dp), shape = UiDesign.shape) {
-                            Icon(Icons.Outlined.Search, "按当前关键词搜索", Modifier.size(20.dp))
-                        }
-                    }
-                    ChipRow {
-                        UiSecondaryButton(callbacks.onFilters, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Icon(Icons.Outlined.Tune, DiscoveryFilterSummary.label(state.filters), Modifier.size(17.dp))
-                            Spacer(Modifier.width(6.dp)); Text(if (activeCount == 0) "筛选条件" else "筛选 · $activeCount")
-                        }
-                        UiSecondaryButton(callbacks.onDeepSearch, enabled = !state.load.loading, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(17.dp)); Spacer(Modifier.width(5.dp)); Text("Agent 深搜")
-                        }
+                PaperHeading("发现好项目", "搜索工具、浏览项目，找到下一步要做的事。") {
+                    UiSecondaryButton(callbacks.onDeepSearch, enabled = !state.load.loading,
+                        contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(17.dp))
+                        Spacer(Modifier.width(4.dp)); Text("Agent 深搜", style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
             item {
-                ChipRow {
-                    DiscoveryChannel.entries.forEach { channel -> FilterChip(selected = state.channel == channel,
-                        onClick = { callbacks.onChannelChange(channel) }, modifier = Modifier.heightIn(min = 48.dp), label = { Text(channel.label) }) }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.weight(1f), singleLine = true,
+                        placeholder = { Text("关键词、语言或 Topic", style = MaterialTheme.typography.bodyMedium) },
+                        trailingIcon = {
+                            IconButton(onClick = callbacks.onSearch, enabled = !state.load.loading, modifier = Modifier.size(48.dp)) {
+                                Icon(Icons.Outlined.Search, "按当前关键词搜索", Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                            }
+                        },
+                        shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = { if (!state.load.loading) callbacks.onSearch() }))
+                    BadgedBox(badge = { if (activeCount > 0) Badge { Text(activeCount.toString()) } }) {
+                        IconButton(callbacks.onFilters, Modifier.size(48.dp)) {
+                            Icon(Icons.Outlined.Tune, DiscoveryFilterSummary.label(state.filters),
+                                tint = if (activeCount > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            item {
+                PaperTabs(DiscoveryChannel.entries.map { it.label }, state.channel.ordinal) {
+                    callbacks.onChannelChange(DiscoveryChannel.entries[it])
                 }
             }
             val activeFilters = DiscoveryFilterSummary.summary(state.filters)
@@ -292,34 +292,21 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
         onRefresh = { callbacks.onRefresh() },
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
             item {
-                Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("我的仓库", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                    Text("你正在构建的东西，都在这里。", style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                PaperHeading("我的仓库", "查看并整理自有、Fork 和 Star 仓库。")
             }
             item {
-                OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.fillMaxWidth(), singleLine = true,
-                    placeholder = { Text("搜索仓库、描述或备注…") }, leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
-                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
-                    colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary))
-            }
-            item {
-                ChipRow { RepositoryCollection.entries.forEach { collection ->
-                    FilterChip(state.collection == collection, { callbacks.onCollectionChange(collection) },
-                        modifier = Modifier.heightIn(min = 48.dp), label = { Text(collection.label) })
-                } }
-            }
-            item {
-                Column {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${state.items.size} 个已加载 · 当前 ${visible.size} 个", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(state.query, callbacks.onQueryChange, Modifier.weight(1f), singleLine = true,
+                        placeholder = { Text("搜索仓库、描述或备注…", style = MaterialTheme.typography.bodyMedium) },
+                        leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
+                        shape = UiDesign.shape, textStyle = MaterialTheme.typography.bodyMedium,
+                        colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary))
                     Box {
                         IconButton({ filterMenu = true }) {
                             Icon(Icons.Outlined.Tune, if (activeCount == 0) "筛选与分组" else "筛选与分组，已启用 $activeCount 项",
@@ -346,7 +333,15 @@ fun MyRepositoriesScreen(state: MyRepositoriesUiState, callbacks: MyRepositories
                         }
                     }
                 }
+            }
+            item {
+                PaperTabs(RepositoryCollection.entries.map { it.label }, state.collection.ordinal) {
+                    callbacks.onCollectionChange(RepositoryCollection.entries[it])
                 }
+            }
+            item {
+                Text("${state.items.size} 个已加载 · 当前 ${visible.size} 个", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (state.selectionMode) item {
                 RepositorySection {
@@ -405,7 +400,7 @@ fun RepositoryDetailScreen(state: RepositoryDetailUiState, callbacks: Repository
         edgePadding = 12.dp, divider = {}, containerColor = MaterialTheme.colorScheme.background) {
         RepositoryDetailTab.entries.forEach { tab -> Tab(state.selectedTab == tab, { callbacks.onTabChange(tab) }, text = { Text(tab.label, maxLines = 1) }) }
     }
-    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(UiDesign.cardGap)) {
         item {
             repo?.let {
                 Surface(shape = UiDesign.shape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
@@ -566,18 +561,18 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
         card.decoration.pinned.takeIf { it }?.let { "已置顶" },
         card.decoration.note.takeIf { it.isNotBlank() }?.let { it },
     ).joinToString(" · ")
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
-        border = if (showDismiss) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        colors = CardDefaults.cardColors(containerColor = if (showDismiss) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface)) {
+    Card(onClick = { callbacks.onOpen(repo) },
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "打开仓库 ${repo.fullName}" }, shape = UiDesign.shape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
         Column(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.weight(1f).clickable { callbacks.onOpen(repo) }
-                    .semantics { contentDescription = "打开仓库 ${repo.fullName}" }.padding(vertical = 4.dp),
+                Row(Modifier.weight(1f).padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
                         Icon(if (repo.fork) Icons.Outlined.CallSplit else Icons.Outlined.FolderOpen, null,
-                            Modifier.padding(10.dp).size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                            Modifier.padding(10.dp).size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(repo.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
@@ -604,14 +599,12 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth().clickable { callbacks.onOpen(repo) }.padding(horizontal = 16.dp, vertical = 12.dp),
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 repo.description?.takeIf(String::isNotBlank)?.let { description ->
                     Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
-                Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (repo.topics.isNotEmpty()) ChipRow {
                     repo.topics.take(3).forEach { topic ->
                         Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
@@ -624,8 +617,14 @@ private fun RepositoryCard(card: RepositoryCardUi, callbacks: RepositoryCardCall
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (card.reason.isNotBlank()) Text(card.reason, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(meta, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
-            if (showDismiss) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }

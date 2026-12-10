@@ -8,9 +8,13 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -26,6 +30,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -109,15 +114,18 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                 },
                 title = {
                     val brandHeader = state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.SETTINGS)
-                    Text(if (brandHeader) "OPENWORKBENCH" else pageTitle,
-                        style = if (brandHeader) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleLarge,
-                        color = if (brandHeader) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (brandHeader) Image(painterResource(R.drawable.ic_launcher), null, Modifier.size(28.dp))
+                        Text(if (brandHeader) "开源工作台" else pageTitle,
+                            style = if (brandHeader) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }, actions = {
                 if (state.page == AppPage.ASSISTANT) IconButton(onClick = c::newConversation, enabled = state.ready && !state.settingsSaving) {
                     Icon(Icons.Outlined.Add, "新对话", Modifier.size(22.dp))
                 }
-                if (state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES, AppPage.DETAIL)) {
+                if (state.page == AppPage.DETAIL) {
                     IconButton({ when (state.page) {
                         AppPage.REPOSITORIES -> c.refreshLibrary()
                         AppPage.DETAIL -> c.loadDetailTab()
@@ -133,6 +141,12 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     BadgedBox(badge = { if (state.longKeys.isNotEmpty()) Badge(containerColor = MaterialTheme.colorScheme.primary) }) { Icon(Icons.Outlined.MoreVert, "更多操作", Modifier.size(22.dp)) }
                 }
                     DropdownMenu(menu, { menu = false }) {
+                        if (state.page in setOf(AppPage.DISCOVER, AppPage.REPOSITORIES)) {
+                            DropdownMenuItem(text = { Text("刷新当前页面") }, onClick = {
+                                menu = false
+                                if (state.page == AppPage.REPOSITORIES) c.refreshLibrary() else c.refreshDiscovery(search = false)
+                            })
+                        }
                         DropdownMenuItem(text = { Text("任务与草稿") }, onClick = { menu = false; c.navigate(AppPage.TASKS) })
                         DropdownMenuItem(text = { Text("清理已结束记录（本机）") }, onClick = { menu = false; c.showDialog(WorkbenchDialog.LocalCleanup) })
                         state.detail.repository?.takeIf { state.page == AppPage.DETAIL && it.fork }?.let { repo ->
@@ -148,14 +162,17 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         bottomBar = {
             if (state.page !in setOf(AppPage.SETTINGS, AppPage.TASKS) && !keyboardVisible) Column(
                 Modifier.background(MaterialTheme.colorScheme.surface).navigationBarsPadding()) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(Modifier.height(UiDesign.xSmall))
                 NavigationBar(modifier = Modifier.height(navigationHeight), windowInsets = WindowInsets(0, 0, 0, 0),
                     containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                     listOf(Triple(AppPage.DISCOVER, "发现", Icons.Outlined.Explore), Triple(AppPage.REPOSITORIES, "仓库", Icons.Outlined.Folder), Triple(AppPage.ASSISTANT, "助手", Icons.Outlined.AutoAwesome)).forEach { (page, title, icon) ->
                         val selected = state.page == page || (state.page == AppPage.DETAIL && state.backPage == page)
+                        val iconScale by animateFloatAsState(if (selected) 1.1f else 1f,
+                            animationSpec = tween(180), label = "Navigation icon scale")
                         NavigationBarItem(selected = selected, onClick = { c.navigate(page) },
-                            icon = { Icon(icon, title, Modifier.size(23.dp)) },
+                            icon = { Icon(icon, null, Modifier.size(23.dp).graphicsLayer {
+                                scaleX = iconScale; scaleY = iconScale
+                            }) },
                             label = { Text(title, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary))
@@ -165,7 +182,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
+        Column(Modifier.fillMaxSize().padding(padding).imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (!state.ready) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
                 Text(state.storageError ?: "正在读取本机加密数据…", Modifier.padding(16.dp))
@@ -181,7 +198,7 @@ private fun WorkbenchRoot(c: WorkbenchController, activity: MainActivity) {
                     }
                 }
             } }
-            val content = Modifier.weight(1f).fillMaxWidth()
+            val content = Modifier.weight(1f).widthIn(max = UiDesign.contentMaxWidth).fillMaxWidth()
             when (state.page) {
                 AppPage.DISCOVER -> DiscoveryScreen(state.discovery.copy(items = state.discovery.items.map { it.copy(busy = busy(it.repository)) }), DiscoveryCallbacks(c::setQuery, c::setFilters, c::setChannel, c::search, c::deepSearch, { c.refreshDiscovery(search = false) }, c::loadMoreDiscovery, cards, onFilters = { c.showDialog(WorkbenchDialog.SearchFilters) }), content)
                 AppPage.REPOSITORIES -> MyRepositoriesScreen(state.library.copy(items = state.library.items.map { it.copy(busy = busy(it.repository)) }), MyRepositoriesCallbacks(c::setCollection, c::setLibraryQuery, c::setGroup, c::setPinnedOnly, c::setNotesOnly, { c.refreshLibrary() }, { c.refreshLibrary(more = true) }, { c.showDialog(WorkbenchDialog.Organize(it.repository)) }, c::pin, cards, onSelectionModeChange = c::selectionMode, onSelectionChange = c::selectForBatch, onBatchOrganize = { ids -> c.showDialog(WorkbenchDialog.BatchOrganize(ids.toSet())) }), content)
